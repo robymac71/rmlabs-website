@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261201b">
+  <link rel="stylesheet" href="/css/style.css?v=20261201c">
   <link rel="stylesheet" href="/css/themes.css?v=20261126e">
   <script type="application/ld+json">
   {
@@ -87,30 +87,24 @@
   <main>
     <section class="hero">
       <div class="container">
-        <figure class="dmi-promo-banner dmi-promo-banner--offer">
+        <figure class="dmi-promo-banner dmi-promo-banner--video">
           <video
+            id="dmi-promo-video"
             class="dmi-promo-video"
             poster="/assets/offers/dmicopilot-dicembre50.jpg?v=20261201"
             width="1600"
             height="900"
             autoplay
-            muted
             loop
             playsinline
+            preload="auto"
             aria-label="Promozione Natale DMi Copilot Pro annuale meno 50 percento"
           >
             <source src="/assets/offers/dmicopilot-dicembre50.mp4?v=20261201" type="video/mp4">
           </video>
-          <figcaption class="dmi-promo-offer">
-            <span class="dmi-promo-offer-badge">Solo dicembre</span>
-            <strong class="dmi-promo-offer-title">Pro annuale −50%</strong>
-            <p>Primo anno a metà prezzo. Poi rinnovo al prezzo pieno se non disattivi.</p>
-            <div class="dmi-promo-offer-actions">
-              <a class="btn btn-primary" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6779566232&amp;code=DICEMBRE50" target="_blank" rel="noopener noreferrer">Riscatta DICEMBRE50</a>
-              <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot" target="_blank" rel="noopener noreferrer">Google Play</a>
-              <a class="btn btn-secondary" href="/offerte/">Tutte le offerte</a>
-            </div>
-          </figcaption>
+          <button type="button" class="hero-video-sound" data-sound-for="dmi-promo-video" aria-pressed="false">
+            Attiva audio
+          </button>
         </figure>
         <div class="hero-grid">
           <div>
@@ -476,6 +470,6 @@
     data-apple="https://apps.apple.com/it/app/dmicopilot/id6779566232" data-play="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot"
     data-label="Scarica DMi Copilot gratis — viaggio BYD senza stress"></div>
 
-  <script src="/js/main.js?v=20261112a" defer></script>
+  <script src="/js/main.js?v=20261201c" defer></script>
 </body>
 </html>

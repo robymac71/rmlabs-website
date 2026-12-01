@@ -8,28 +8,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const heroVideo = document.getElementById("hero-ecosistema-video");
-  const soundBtn = document.getElementById("hero-ecosistema-sound");
-  if (heroVideo && soundBtn) {
+  const bindSoundButton = (video, soundBtn) => {
+    if (!video || !soundBtn) return;
     const syncSoundLabel = () => {
       soundBtn.hidden = false;
-      soundBtn.textContent = heroVideo.muted ? "Attiva audio" : "Disattiva audio";
-      soundBtn.setAttribute("aria-pressed", heroVideo.muted ? "false" : "true");
+      soundBtn.textContent = video.muted ? "Attiva audio" : "Disattiva audio";
+      soundBtn.setAttribute("aria-pressed", video.muted ? "false" : "true");
     };
-    heroVideo.muted = true;
-    heroVideo.volume = 1;
-    heroVideo.play().catch(() => {});
+    video.muted = true;
+    video.volume = 1;
+    video.play().catch(() => {});
     syncSoundLabel();
     soundBtn.addEventListener("click", (event) => {
       event.preventDefault();
-      heroVideo.muted = !heroVideo.muted;
-      if (!heroVideo.muted) {
-        heroVideo.volume = 1;
-        heroVideo.play().catch(() => {});
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 1;
+        video.play().catch(() => {});
       }
       syncSoundLabel();
     });
-  }
+  };
+
+  // Home hero
+  bindSoundButton(
+    document.getElementById("hero-ecosistema-video"),
+    document.getElementById("hero-ecosistema-sound")
+  );
+
+  // Any button with data-sound-for="videoId"
+  document.querySelectorAll("[data-sound-for]").forEach((soundBtn) => {
+    const videoId = soundBtn.getAttribute("data-sound-for");
+    if (!videoId) return;
+    bindSoundButton(document.getElementById(videoId), soundBtn);
+  });
 
   const stickyHost = document.getElementById("store-sticky");
   if (!stickyHost) return;

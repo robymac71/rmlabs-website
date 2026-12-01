@@ -18,7 +18,8 @@
       "apple": {
         "storeUrl": "https://apps.apple.com/it/app/dmicopilot/id6779566232",
         "code": "DICEMBRE50",
-        "redeemUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6779566232&code=DICEMBRE50"
+        "redeemUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6779566232&code=DICEMBRE50",
+        "cta": "Scarica DMi Copilot in offerta"
       },
       "android": {
         "storeUrl": "https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot",

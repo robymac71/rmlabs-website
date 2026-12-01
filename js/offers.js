@@ -29,7 +29,28 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
 
-  fetch("/assets/offers/offers.json?v=20261201")
+  const bindOfferSound = (video, soundBtn) => {
+    if (!video || !soundBtn) return;
+    const sync = () => {
+      soundBtn.textContent = video.muted ? "Attiva audio" : "Disattiva audio";
+      soundBtn.setAttribute("aria-pressed", video.muted ? "false" : "true");
+    };
+    video.muted = true;
+    video.volume = 1;
+    video.play().catch(() => {});
+    sync();
+    soundBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 1;
+        video.play().catch(() => {});
+      }
+      sync();
+    });
+  };
+
+  fetch("/assets/offers/offers.json?v=20261201c")
     .then((r) => r.json())
     .then((data) => {
       const active = (data.offers || []).filter(isActive);
@@ -44,15 +65,20 @@
         const media = offer.media || {};
         const apple = offer.apple || {};
         const android = offer.android || {};
+        const videoId = `offer-video-${escapeHtml(offer.id || Math.random().toString(36).slice(2))}`;
+        const appleCta =
+          apple.cta ||
+          `Scarica ${offer.app || "l’app"} in offerta`;
         const card = document.createElement("article");
         card.className = "offer-card";
         card.innerHTML = `
           <div class="offer-media">
             ${
               media.video
-                ? `<video class="offer-video" poster="${escapeHtml(media.poster || "")}" autoplay muted loop playsinline>
+                ? `<video id="${videoId}" class="offer-video" poster="${escapeHtml(media.poster || "")}" autoplay loop playsinline preload="auto">
                      <source src="${escapeHtml(media.video)}" type="video/mp4">
-                   </video>`
+                   </video>
+                   <button type="button" class="hero-video-sound" data-offer-sound aria-pressed="false">Attiva audio</button>`
                 : media.poster
                   ? `<img src="${escapeHtml(media.poster)}" alt="" width="1280" height="720" loading="lazy">`
                   : ""
@@ -67,7 +93,7 @@
             <div class="offer-actions">
               ${
                 apple.redeemUrl
-                  ? `<a class="btn btn-primary" href="${escapeHtml(apple.redeemUrl)}" target="_blank" rel="noopener noreferrer">Riscatta su iPhone${apple.code ? ` · ${escapeHtml(apple.code)}` : ""}</a>`
+                  ? `<a class="btn btn-primary" href="${escapeHtml(apple.redeemUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(appleCta)}</a>`
                   : ""
               }
               ${
@@ -89,6 +115,9 @@
           </div>
         `;
         host.appendChild(card);
+        const video = card.querySelector(`#${CSS.escape(videoId)}`);
+        const soundBtn = card.querySelector("[data-offer-sound]");
+        bindOfferSound(video, soundBtn);
       }
     })
     .catch(() => {
