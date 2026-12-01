@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-01",
+  "offers": [
+    {
+      "id": "dmicopilot-dicembre50-2026",
+      "app": "DMi Copilot",
+      "appUrl": "/dmicopilot/",
+      "title": "Pro annuale −50%",
+      "badge": "Solo dicembre",
+      "summary": "Primo anno di abbonamento Pro a metà prezzo. Poi rinnovo al prezzo pieno se non disattivi.",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "platforms": ["iOS", "Android"],
+      "media": {
+        "poster": "/assets/offers/dmicopilot-dicembre50.jpg?v=20261201",
+        "video": "/assets/offers/dmicopilot-dicembre50.mp4?v=20261201"
+      },
+      "apple": {
+        "storeUrl": "https://apps.apple.com/it/app/dmicopilot/id6779566232",
+        "code": "DICEMBRE50",
+        "redeemUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6779566232&code=DICEMBRE50"
+      },
+      "android": {
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot",
+        "note": "Sconto automatico in-app per nuovi clienti (dopo aggiornamento Play)."
+      }
+    }
+  ]
+}
