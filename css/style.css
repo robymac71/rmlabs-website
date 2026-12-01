@@ -1325,11 +1325,33 @@ body.has-store-sticky {
 
 .dmi-promo-banner--video {
   position: relative;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+  background: #071525;
+}
+
+.dmi-promo-banner--video .dmi-promo-video {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
 }
 
 .dmi-promo-banner--video .hero-video-sound {
-  right: 0.85rem;
-  bottom: 0.85rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .dmi-promo-banner--video {
+    width: min(100%, 280px);
+  }
+
+  .dmi-promo-banner--video .dmi-promo-video {
+    max-height: 340px;
+  }
 }
 
 .feature.feature-accent {
