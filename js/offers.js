@@ -50,7 +50,7 @@
     });
   };
 
-  fetch("/assets/offers/offers.json?v=20261201c")
+  fetch("/assets/offers/offers.json?v=20261203")
     .then((r) => r.json())
     .then((data) => {
       const active = (data.offers || []).filter(isActive);
@@ -66,6 +66,7 @@
         const apple = offer.apple || {};
         const android = offer.android || {};
         const videoId = `offer-video-${escapeHtml(offer.id || Math.random().toString(36).slice(2))}`;
+        const appleHref = apple.redeemUrl || apple.storeUrl || "";
         const appleCta =
           apple.cta ||
           `Scarica ${offer.app || "l’app"} in offerta`;
@@ -92,8 +93,8 @@
             <p class="offer-dates">Valida dal ${escapeHtml(formatIt(offer.startsAt))} al ${escapeHtml(formatIt(offer.endsAt))}</p>
             <div class="offer-actions">
               ${
-                apple.redeemUrl
-                  ? `<a class="btn btn-primary" href="${escapeHtml(apple.redeemUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(appleCta)}</a>`
+                appleHref
+                  ? `<a class="btn btn-primary" href="${escapeHtml(appleHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(appleCta)}</a>`
                   : ""
               }
               ${

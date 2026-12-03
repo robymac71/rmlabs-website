@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "offers": [
     {
       "id": "dmicopilot-dicembre50-2026",
@@ -19,11 +19,33 @@
         "storeUrl": "https://apps.apple.com/it/app/dmicopilot/id6779566232",
         "code": "DICEMBRE50",
         "redeemUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6779566232&code=DICEMBRE50",
-        "cta": "Scarica DMi Copilot in offerta"
+        "cta": "Scarica DMi Copilot in offerta (−50%)"
       },
       "android": {
         "storeUrl": "https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot",
         "note": "Sconto automatico in-app per nuovi clienti (dopo aggiornamento Play)."
+      }
+    },
+    {
+      "id": "dmicopilot-1mese-gratis-2026",
+      "app": "DMi Copilot",
+      "appUrl": "/dmicopilot/",
+      "title": "1 mese gratis di Pro",
+      "badge": "Prova gratis",
+      "summary": "Prova DMi Copilot Pro per un mese senza costi. Poi, se non disattivi, l’abbonamento continua al prezzo standard.",
+      "startsAt": "2026-11-21",
+      "endsAt": "2026-12-31",
+      "platforms": ["iOS", "Android"],
+      "media": {
+        "poster": "/assets/offers/dmicopilot-1mese-gratis.jpg?v=20261203"
+      },
+      "apple": {
+        "storeUrl": "https://apps.apple.com/it/app/dmicopilot/id6779566232",
+        "cta": "Prova 1 mese gratis su App Store"
+      },
+      "android": {
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot",
+        "note": "Attiva l’offerta introduttiva dall’app su Google Play (nuovi abbonati)."
       }
     }
   ]
