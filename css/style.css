@@ -400,6 +400,28 @@ h2 {
   object-fit: contain;
 }
 
+.hero-card--video {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #1a120c;
+}
+
+.hero-card--video .hero-video {
+  max-height: min(70vh, 560px);
+  border-radius: inherit;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-card--video .hero-video-sound {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -1344,16 +1366,6 @@ body.has-store-sticky {
   padding: 0.45rem 0.75rem;
 }
 
-/* Cooklity: video iPhone compatto (non a tutto schermo) */
-.cooklity-promo-video {
-  width: min(100%, 280px);
-  background: #1a120c;
-}
-
-.cooklity-promo-video .dmi-promo-video {
-  max-height: 480px;
-}
-
 @media (max-width: 640px) {
   .dmi-promo-banner--video {
     width: min(100%, 280px);
@@ -1363,12 +1375,8 @@ body.has-store-sticky {
     max-height: 340px;
   }
 
-  .cooklity-promo-video {
-    width: min(100%, 240px);
-  }
-
-  .cooklity-promo-video .dmi-promo-video {
-    max-height: 400px;
+  .hero-card--video .hero-video {
+    max-height: min(62vh, 420px);
   }
 }
 
