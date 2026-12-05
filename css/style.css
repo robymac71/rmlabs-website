@@ -1344,6 +1344,16 @@ body.has-store-sticky {
   padding: 0.45rem 0.75rem;
 }
 
+/* Cooklity: video iPhone compatto (non a tutto schermo) */
+.cooklity-promo-video {
+  width: min(100%, 280px);
+  background: #1a120c;
+}
+
+.cooklity-promo-video .dmi-promo-video {
+  max-height: 480px;
+}
+
 @media (max-width: 640px) {
   .dmi-promo-banner--video {
     width: min(100%, 280px);
@@ -1351,6 +1361,14 @@ body.has-store-sticky {
 
   .dmi-promo-banner--video .dmi-promo-video {
     max-height: 340px;
+  }
+
+  .cooklity-promo-video {
+    width: min(100%, 240px);
+  }
+
+  .cooklity-promo-video .dmi-promo-video {
+    max-height: 400px;
   }
 }
 

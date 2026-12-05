@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261126e">
-  <link rel="stylesheet" href="/css/themes.css?v=20261126e">
+  <link rel="stylesheet" href="/css/style.css?v=20261205a">
+  <link rel="stylesheet" href="/css/themes.css?v=20261205a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,11 +75,25 @@
   <main>
     <section class="hero">
       <div class="container">
-        <figure class="dmi-promo-banner">
-          <img
-            src="/assets/cooklity/hero.jpg?v=20261203a" width="1600" height="1600"
-            alt="Cooklity — la tua assistente in cucina: converti dosi, Chef IA e modalità cucina"
+        <figure class="dmi-promo-banner dmi-promo-banner--video cooklity-promo-video">
+          <video
+            id="cooklity-promo-video"
+            class="dmi-promo-video"
+            poster="/assets/cooklity/hero.jpg?v=20261203a"
+            width="1080"
+            height="1920"
+            autoplay
+            loop
+            playsinline
+            muted
+            preload="auto"
+            aria-label="Anteprima Cooklity su iPhone"
           >
+            <source src="/assets/cooklity/promo-iphone.mp4?v=20261205" type="video/mp4">
+          </video>
+          <button type="button" class="hero-video-sound" data-sound-for="cooklity-promo-video" aria-pressed="false">
+            Attiva audio
+          </button>
         </figure>
         <div class="hero-grid">
           <div>
@@ -413,6 +427,6 @@
     data-apple="https://apps.apple.com/it/app/cooklity/id6754528831" data-play="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.cooklity"
     data-label="Prova Cooklity gratis — dal frigo alla tavola"></div>
 
-  <script src="/js/main.js?v=20261112a" defer></script>
+  <script src="/js/main.js?v=20261205a" defer></script>
 </body>
 </html>
