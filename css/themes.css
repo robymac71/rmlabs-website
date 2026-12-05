@@ -87,15 +87,6 @@
   background: #2a1810;
   border-radius: 22px;
 }
-.theme-cooklity .showcase-grid figure {
-  background: #1c100a;
-  border-color: rgba(70, 40, 20, 0.14);
-}
-.theme-cooklity .showcase-grid img {
-  background: #f7f1ea;
-  object-fit: cover;
-  aspect-ratio: 5 / 7;
-}
 
 /* ToyTell — pastello famiglia / soft peach-sky */
 .theme-toytell {
