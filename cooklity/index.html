@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261205e">
+  <link rel="stylesheet" href="/css/style.css?v=20261209a">
   <link rel="stylesheet" href="/css/themes.css?v=20261205e">
   <script type="application/ld+json">
   {
@@ -258,8 +258,23 @@
         </article>
 
         <article class="feature-split">
-          <figure class="feature-split-media">
-            <img src="/assets/cooklity/feat-05.jpg?v=20261205e" width="1600" height="1600" alt="Cooklity Chef IA — tre ricette create con ciò che hai in frigo" loading="lazy">
+          <figure class="feature-split-media feature-split-media--video">
+            <video
+              id="cooklity-chef-ia-video"
+              class="feature-split-video"
+              poster="/assets/cooklity/feat-05.jpg?v=20261205e"
+              autoplay
+              loop
+              playsinline
+              muted
+              preload="metadata"
+              aria-label="Cooklity Chef IA — scansione del frigo con lo smartphone"
+            >
+              <source src="/assets/cooklity/chef-ia-frigo.mp4?v=20261209a" type="video/mp4">
+            </video>
+            <button type="button" class="hero-video-sound" data-sound-for="cooklity-chef-ia-video" aria-pressed="false">
+              Attiva audio
+            </button>
           </figure>
           <div class="feature-split-copy">
             <span class="feature-kicker">5 · Chef IA</span>

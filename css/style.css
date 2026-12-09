@@ -1446,10 +1446,24 @@ body.has-store-sticky {
   box-shadow: var(--shadow);
   background: #0b1c2c;
 }
-.feature-split-media img {
+.feature-split-media img,
+.feature-split-media .feature-split-video {
   width: 100%;
   height: auto;
   display: block;
+}
+.feature-split-media--video {
+  position: relative;
+  background: #1a120c;
+}
+.feature-split-media--video .feature-split-video {
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  max-height: min(72vh, 640px);
+}
+.feature-split-media--video .hero-video-sound {
+  right: 0.85rem;
+  bottom: 0.85rem;
 }
 .feature-split-copy h3 {
   margin: 0 0 0.65rem;
