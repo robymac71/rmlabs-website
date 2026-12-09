@@ -238,8 +238,23 @@
         </article>
 
         <article class="feature-split feature-split--reverse">
-          <figure class="feature-split-media">
-            <img src="/assets/cooklity/feat-04.jpg?v=20261205e" width="1600" height="1600" alt="Cooklity — importa ricette, scansiona, detta e gestisci ricettario e spesa" loading="lazy">
+          <figure class="feature-split-media feature-split-media--video">
+            <video
+              id="cooklity-import-video"
+              class="feature-split-video"
+              poster="/assets/cooklity/feat-04.jpg?v=20261205e"
+              autoplay
+              loop
+              playsinline
+              muted
+              preload="metadata"
+              aria-label="Cooklity — importazione e adattamento di una ricetta"
+            >
+              <source src="/assets/cooklity/import-ricette.mp4?v=20261209b" type="video/mp4">
+            </video>
+            <button type="button" class="hero-video-sound" data-sound-for="cooklity-import-video" aria-pressed="false">
+              Attiva audio
+            </button>
           </figure>
           <div class="feature-split-copy">
             <span class="feature-kicker">4 · Porta dentro le ricette</span>
