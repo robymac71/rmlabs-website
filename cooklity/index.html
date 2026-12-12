@@ -179,8 +179,23 @@
         </div>
 
         <article class="feature-split">
-          <figure class="feature-split-media">
-            <img src="/assets/cooklity/feat-01.jpg?v=20261205e" width="1600" height="1600" alt="Cooklity Convertitore — adatta le dosi al numero di persone" loading="lazy">
+          <figure class="feature-split-media feature-split-media--video">
+            <video
+              id="cooklity-converti-video"
+              class="feature-split-video"
+              poster="/assets/cooklity/feat-01.jpg?v=20261205e"
+              autoplay
+              loop
+              playsinline
+              muted
+              preload="metadata"
+              aria-label="Cooklity — lettura ingredienti e conversione dosi"
+            >
+              <source src="/assets/cooklity/leggi-ingredienti.mp4?v=20261212a" type="video/mp4">
+            </video>
+            <button type="button" class="hero-video-sound" data-sound-for="cooklity-converti-video" aria-pressed="false">
+              Attiva audio
+            </button>
           </figure>
           <div class="feature-split-copy">
             <span class="feature-kicker">1 · Converti</span>
