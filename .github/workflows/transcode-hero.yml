@@ -1,0 +1,26 @@
+name: Transcode hero video to H.264
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transcode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect and transcode hero video
+        run: |
+          ffprobe -hide_banner assets/rmlabs/hero-ecosistema.mp4
+          ffmpeg -y -i assets/rmlabs/hero-ecosistema.mp4 -map 0:v:0 -map "0:a?" -vf "scale='min(1280,iw)':-2" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 23 -preset medium -c:a aac -b:a 128k -movflags +faststart assets/rmlabs/hero-ecosistema-h264.mp4
+          ffprobe -hide_banner assets/rmlabs/hero-ecosistema-h264.mp4
+          ls -lh assets/rmlabs/
+      - name: Commit transcoded video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/rmlabs/hero-ecosistema-h264.mp4
+          git commit -m "Add H.264 version of hero ecosistema video for browser compatibility"
+          git push
