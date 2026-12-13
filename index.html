@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/css/style.css?v=20261201c">
 <link rel="stylesheet" href="/css/themes.css?v=20261126e">
 <style>
-body{background:#f4f6f8;color:#17212b;font-family:Figtree,system-ui,sans-serif}
+body{background:#f4f6f8;color:#17212b;font-family:Figtree,system-ui,sans-serif}.site-header{position:sticky;top:0;z-index:50;background:rgba(244,246,248,.96);border-bottom:1px solid #dde5ea}.nav-wrap{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#17212b}.brand small{display:block;letter-spacing:.12em;font-size:.62rem;color:#61707f}.main-nav{display:flex;gap:22px;flex-wrap:wrap}.main-nav a{color:#17212b;text-decoration:none;font-weight:700}.site-footer{background:#10202b;color:#d7e3ea;padding:44px 0}.footer-grid{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}.site-footer nav{display:flex;flex-direction:column;gap:9px}.site-footer a{color:#fff;text-decoration:none}@media(max-width:820px){.footer-grid{grid-template-columns:1fr}.nav-wrap{align-items:flex-start;flex-direction:column}}
 .rm-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 .rm-hero{padding:64px 0 34px;background:linear-gradient(180deg,#eaf3f2,#f4f6f8)}
 .rm-eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#0b7a6e;font-size:.82rem}
@@ -66,13 +66,13 @@ section.rm-section{padding:54px 0}
 @media(max-width:820px){.rm-icons{grid-template-columns:repeat(3,1fr)}.rm-feature,.rm-grid{grid-template-columns:1fr}.rm-feature{padding:24px}.rm-card .phone img{height:300px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rmlabs.dev/#website","url":"https://rmlabs.dev/","name":"RMLABS Developer","description":"App italiane per problemi veri: DMi Copilot, DriveEV, Cooklity, ToyTell, ScadMed e StudioCal.","inLanguage":"it-IT","publisher":{"@id":"https://rmlabs.dev/#organization"}},{"@type":"Organization","@id":"https://rmlabs.dev/#organization","name":"RMLABS Developer","url":"https://rmlabs.dev","logo":"https://rmlabs.dev/assets/logo-mark.png","email":"rmlabs.dev@gmail.com","founder":{"@type":"Person","name":"Roberto Maricchiolo"},"address":{"@type":"PostalAddress","addressLocality":"Nettuno","addressRegion":"Lazio","addressCountry":"IT"}},{"@type":"ItemList","name":"Le app RM Labs","itemListElement":[{"@type":"ListItem","position":1,"name":"DMi Copilot","url":"https://rmlabs.dev/dmicopilot/"},{"@type":"ListItem","position":2,"name":"DriveEV","url":"https://rmlabs.dev/driveev/"},{"@type":"ListItem","position":3,"name":"Cooklity","url":"https://rmlabs.dev/cooklity/"},{"@type":"ListItem","position":4,"name":"ToyTell","url":"https://rmlabs.dev/toytell/"},{"@type":"ListItem","position":5,"name":"ScadMed","url":"https://rmlabs.dev/scadmed/"},{"@type":"ListItem","position":6,"name":"StudioCal","url":"https://rmlabs.dev/studiocal/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DMi Copilot funziona con Android Auto?","acceptedAnswer":{"@type":"Answer","text":"No. DMi Copilot è disponibile su iPhone con Apple CarPlay e su Android come app telefono; la versione per Android Auto non è disponibile perché non è stata autorizzata."}},{"@type":"Question","name":"ToyTell è disponibile anche su Android?","acceptedAnswer":{"@type":"Answer","text":"Sì, ToyTell è disponibile su App Store e su Google Play."}},{"@type":"Question","name":"Come contatto RM Labs?","acceptedAnswer":{"@type":"Answer","text":"Puoi scrivere a rmlabs.dev@gmail.com oppure usare la pagina di supporto del sito."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rmlabs.dev/#website","url":"https://rmlabs.dev/","name":"RMLABS Developer","description":"App italiane per problemi veri: DMi Copilot, DriveEV, Cooklity, ToyTell, ScadMed e StudioCal.","inLanguage":"it-IT","publisher":{"@id":"https://rmlabs.dev/#organization"}},{"@type":"Organization","@id":"https://rmlabs.dev/#organization","name":"RMLABS Developer","url":"https://rmlabs.dev","logo":"https://rmlabs.dev/assets/logo-mark.png","email":"rmlabs.dev@gmail.com","founder":{"@type":"Person","name":"Roberto Maricchiolo"},"address":{"@type":"PostalAddress","addressLocality":"Nettuno","addressRegion":"Lazio","addressCountry":"IT"}},{"@type":"ItemList","name":"Le app RM Labs","itemListElement":[{"@type":"ListItem","position":1,"name":"DMi Copilot","url":"https://rmlabs.dev/dmicopilot/"},{"@type":"ListItem","position":2,"name":"DriveEV","url":"https://rmlabs.dev/driveev/"},{"@type":"ListItem","position":3,"name":"Cooklity","url":"https://rmlabs.dev/cooklity/"},{"@type":"ListItem","position":4,"name":"ToyTell","url":"https://rmlabs.dev/toytell/"},{"@type":"ListItem","position":5,"name":"ScadMed","url":"https://rmlabs.dev/scadmed/"},{"@type":"ListItem","position":6,"name":"StudioCal","url":"https://rmlabs.dev/studiocal/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DMi Copilot funziona con Android Auto?","acceptedAnswer":{"@type":"Answer","text":"No. DMi Copilot è disponibile su iPhone con Apple CarPlay e su Android come app telefono; la versione per Android Auto non è disponibile perché non è stata autorizzata."}},{"@type":"Question","name":"ToyTell è disponibile anche su Android?","acceptedAnswer":{"@type":"Answer","text":"Sì, ToyTell è disponibile su App Store e su Google Play."}},{"@type":"Question","name":"Come contatto RM Labs?","acceptedAnswer":{"@type":"Answer","text":"Puoi scrivere a rmlabs.dev@gmail.com oppure usare la sezione contatti del sito."}}]}]}
 </script>
 </head>
 <body>
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="/"><img src="/assets/logo-mark.png" alt="RM Labs" width="42" height="42"><span><strong>rmlabs</strong>developer<small>APP DEVELOPMENT STUDIO</small></span></a>
-<nav class="main-nav" aria-label="Navigazione principale"><a href="#app">App</a><a href="/dmicopilot/">DMi Copilot</a><a href="#faq">FAQ</a><a href="/supporto/">Supporto</a><a href="#contatti">Contatti</a></nav>
+<nav class="main-nav" aria-label="Navigazione principale"><a href="#app">App</a><a href="/dmicopilot/">DMi Copilot</a><a href="#faq">FAQ</a><a href="#contatti">Supporto</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 <main>
 <section class="rm-hero"><div class="rm-wrap">
@@ -81,12 +81,12 @@ section.rm-section{padding:54px 0}
 <p class="lead">Sei app indipendenti nate da situazioni concrete: gestire una BYD DM-i in viaggio, pianificare soste in auto elettrica, cucinare con quello che c’è in frigo, inventare fiabe con i bambini, tenere in ordine i medicinali e organizzare l’agenda di uno studio professionale.</p>
 <div class="rm-video"><video autoplay muted loop playsinline controls poster="/assets/rmlabs/hero-ecosistema-poster.jpg" aria-label="Video dell’ecosistema di app RM Labs"><source src="/assets/rmlabs/hero-ecosistema.mp4" type="video/mp4"></video></div>
 <nav class="rm-icons" aria-label="Le sei app RM Labs">
-<a href="#dmicopilot"><img src="/assets/apps/icon-dmicopilot.png" alt="Icona DMi Copilot"><span>DMi Copilot</span><small>BYD DM-i</small></a>
-<a href="#driveev"><img src="/assets/apps/icon-driveev.png" alt="Icona DriveEV"><span>DriveEV</span><small>Auto elettrica</small></a>
-<a href="#cooklity"><img src="/assets/apps/icon-cooklity.png" alt="Icona Cooklity"><span>Cooklity</span><small>Cucina</small></a>
-<a href="#toytell"><img src="/assets/apps/icon-toytell.png" alt="Icona ToyTell"><span>ToyTell</span><small>Fiabe</small></a>
-<a href="#scadmed"><img src="/assets/apps/icon-scadmed.png" alt="Icona ScadMed"><span>ScadMed</span><small>Medicinali</small></a>
-<a href="#studiocal"><img src="/assets/apps/icon-studiocal.png" alt="Icona StudioCal"><span>StudioCal</span><small>Studio</small></a>
+<a href="#dmicopilot"><img src="/assets/apps/dmicopilot-icon.jpg" alt="Icona DMi Copilot"><span>DMi Copilot</span><small>BYD DM-i</small></a>
+<a href="#driveev"><img src="/assets/apps/driveev-icon.jpg" alt="Icona DriveEV"><span>DriveEV</span><small>Auto elettrica</small></a>
+<a href="#cooklity"><img src="/assets/apps/cooklity-icon.jpg" alt="Icona Cooklity"><span>Cooklity</span><small>Cucina</small></a>
+<a href="#toytell"><img src="/assets/apps/toytell-icon.jpg" alt="Icona ToyTell"><span>ToyTell</span><small>Fiabe</small></a>
+<a href="#scadmed"><img src="/assets/apps/scadmed-icon.jpg" alt="Icona ScadMed"><span>ScadMed</span><small>Medicinali</small></a>
+<a href="#studiocal"><img src="/assets/apps/studiocal-icon.jpg" alt="Icona StudioCal"><span>StudioCal</span><small>Studio</small></a>
 </nav>
 </div></section>
 <section class="rm-section" id="app"><div class="rm-wrap">
@@ -94,7 +94,7 @@ section.rm-section{padding:54px 0}
 <p class="rm-intro">L’app di punta dell’ecosistema RM Labs: pensata per chi guida una BYD ibrida plug-in DM-i e vuole decidere con calma quando usare la batteria, quando conservarla e con quale percentuale di carica arrivare a destinazione.</p>
 <article class="rm-feature" id="dmicopilot">
 <div><span class="rm-badge">IN EVIDENZA · iOS E ANDROID</span>
-<h3><img class="icon" src="/assets/apps/icon-dmicopilot.png" alt=""> DMi Copilot</h3>
+<h3><img class="icon" src="/assets/apps/dmicopilot-icon.jpg" alt=""> DMi Copilot</h3>
 <p>Imposti partenza, destinazione e target SOC — la percentuale di batteria con cui vuoi arrivare — e DMi Copilot suggerisce la strategia di guida tra modalità EV, HEV e SAVE lungo il percorso. Il piano tiene conto del tragitto e delle soste, così la carica elettrica viene usata dove conviene davvero e non si esaurisce nei primi chilometri.</p>
 <p>Su iPhone l’app è disponibile anche su <strong>Apple CarPlay</strong>, con le informazioni essenziali sullo schermo dell’auto. Su Android è disponibile come app per telefono: <strong>la versione per Android Auto non è disponibile</strong>, perché non è stata autorizzata. DMi Copilot è uno strumento di pianificazione e non sostituisce le indicazioni del veicolo né le decisioni di chi guida.</p>
 <div class="rm-actions"><a class="rm-btn" href="/dmicopilot/">Scopri DMi Copilot</a><a class="rm-btn light" href="https://apps.apple.com/it/app/dmi-copilot/id6759258224">App Store</a><a class="rm-btn light" href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot">Google Play</a></div></div>
@@ -106,31 +106,31 @@ section.rm-section{padding:54px 0}
 <p class="rm-intro">Ogni app RM Labs affronta un compito preciso, con schermate chiare e testi in italiano. Qui sotto trovi cosa fa ciascuna, per chi è pensata e dove è disponibile: le pagine dedicate raccolgono funzioni, schermate, privacy e assistenza.</p>
 <div class="rm-grid">
 <article class="rm-card" id="driveev"><div class="phone"><img src="/assets/driveev/feature-percorso-new.jpg" alt="DriveEV sullo smartphone: percorso, colonnine e soste per auto elettrica" loading="lazy"></div><div class="body">
-<h3><img src="/assets/apps/icon-driveev.png" alt="">DriveEV</h3>
+<h3><img src="/assets/apps/driveev-icon.jpg" alt="">DriveEV</h3>
 <p><strong>Pianifica il viaggio in auto elettrica senza ansia da ricarica.</strong> DriveEV aiuta a preparare il percorso indicando soste e colonnine lungo la strada, con il Garage per salvare le proprie auto e le loro caratteristiche e informazioni meteo utili prima di partire.</p>
 <p>È pensata per chi usa l’auto elettrica ogni giorno e per chi affronta viaggi più lunghi: invece di improvvisare le ricariche, si parte sapendo dove fermarsi. I dati su colonnine e disponibilità possono cambiare, quindi DriveEV va usato come supporto alla pianificazione, verificando sempre le informazioni aggiornate prima della sosta.</p>
 <ul><li>Percorsi e soste di ricarica pianificate</li><li>Garage con le proprie auto elettriche</li><li>Meteo lungo il tragitto</li></ul>
 <p class="rm-avail">In fase di test</p><div class="rm-actions"><a class="rm-btn" href="/driveev/">Scopri DriveEV</a></div></div></article>
 <article class="rm-card" id="cooklity"><div class="phone"><img src="/assets/cooklity/hero.jpg" alt="Cooklity sullo smartphone: assistente in cucina con Chef IA" loading="lazy"></div><div class="body">
-<h3><img src="/assets/apps/icon-cooklity.png" alt="">Cooklity</h3>
+<h3><img src="/assets/apps/cooklity-icon.jpg" alt="">Cooklity</h3>
 <p><strong>L’assistente in cucina che parte da quello che hai già.</strong> Cooklity aiuta a decidere cosa cucinare con gli ingredienti in frigo e in dispensa, propone ricette con l’aiuto dello Chef IA e permette di importare e organizzare le proprie ricette in un unico posto.</p>
 <p>È pensata per chi arriva a casa la sera senza idee, per chi vuole sprecare meno cibo e per chi raccoglie ricette da siti, foto e appunti sparsi. Le proposte dello Chef IA sono suggerimenti da adattare ai propri gusti, alle intolleranze e alle esigenze alimentari personali.</p>
 <ul><li>Idee ricette dagli ingredienti disponibili</li><li>Chef IA e importazione ricette</li><li>Ricettario personale organizzato</li></ul>
 <p class="rm-avail">Disponibile su App Store</p><div class="rm-actions"><a class="rm-btn" href="/cooklity/">Scopri Cooklity</a></div></div></article>
 <article class="rm-card" id="toytell"><div class="phone"><img src="/assets/toytell/hero-new.jpg" alt="ToyTell sullo smartphone: fiabe inventate insieme tra genitore e bambino" loading="lazy"></div><div class="body">
-<h3><img src="/assets/apps/icon-toytell.png" alt="">ToyTell</h3>
+<h3><img src="/assets/apps/toytell-icon.jpg" alt="">ToyTell</h3>
 <p><strong>Fiabe inventate insieme, tra genitore e bambino.</strong> ToyTell trasforma un’idea, un personaggio o persino una foto di un giocattolo in una storia da leggere insieme, con illustrazioni e una libreria personale dove ritrovare le fiabe create in famiglia.</p>
 <p>È pensata per il momento della buonanotte e per i pomeriggi creativi: il bambino suggerisce, il genitore guida, e la storia nasce a quattro mani invece di essere soltanto guardata. ToyTell è disponibile sia su iPhone sia su Android.</p>
 <ul><li>Storie create da idee, personaggi e foto</li><li>Illustrazioni e libreria delle fiabe</li><li>Da leggere insieme, genitore e bambino</li></ul>
 <p class="rm-avail">Disponibile su App Store e Google Play</p><div class="rm-actions"><a class="rm-btn" href="/toytell/">Scopri ToyTell</a><a class="rm-btn alt" href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.toytell">Google Play</a></div></div></article>
 <article class="rm-card" id="scadmed"><div class="phone"><img src="/assets/scadmed/hero.jpg" alt="ScadMed sullo smartphone: armadietto dei medicinali con scadenze in ordine" loading="lazy"></div><div class="body">
-<h3><img src="/assets/apps/icon-scadmed.png" alt="">ScadMed</h3>
+<h3><img src="/assets/apps/scadmed-icon.jpg" alt="">ScadMed</h3>
 <p><strong>L’armadietto dei medicinali, finalmente in ordine.</strong> ScadMed cataloga i farmaci di casa con le loro date di scadenza e aiuta a capire a colpo d’occhio cosa sta per scadere, cosa è già scaduto e cosa manca, prima di ritrovarsi senza il medicinale che serve.</p>
 <p>È pensata per famiglie, caregiver e per chi gestisce terapie di genitori anziani: un inventario semplice da aggiornare quando si compra una nuova confezione. ScadMed è uno strumento organizzativo e non sostituisce il parere di medico o farmacista.</p>
 <ul><li>Inventario medicinali con scadenze</li><li>Avvisi su farmaci in scadenza o scaduti</li><li>Utile per famiglie e caregiver</li></ul>
 <p class="rm-avail">Disponibile su App Store</p><div class="rm-actions"><a class="rm-btn" href="/scadmed/">Scopri ScadMed</a></div></div></article>
 <article class="rm-card" id="studiocal"><div class="phone"><img src="/assets/studiocal/feat-overview.jpg" alt="StudioCal sullo smartphone: calendario visite e agenda dello studio" loading="lazy"></div><div class="body">
-<h3><img src="/assets/apps/icon-studiocal.png" alt="">StudioCal</h3>
+<h3><img src="/assets/apps/studiocal-icon.jpg" alt="">StudioCal</h3>
 <p><strong>L’agenda dello studio, tra una visita e l’altra.</strong> StudioCal riunisce calendario delle visite, anagrafica pazienti o studenti, note e allegati come foto, radiografie e PDF collegati agli appuntamenti, senza dover tornare ogni volta al computer della reception.</p>
 <p>Con l’abbonamento Pro si sbloccano export completo in formato .ics per la segreteria e integrazione con il Calendario iOS; i dati possono sincronizzarsi tramite iCloud (CloudKit) tra iPhone e iPad. È pensata per studi professionali, sanitari e per chi organizza lezioni e appuntamenti ricorrenti.</p>
 <ul><li>Calendario visite mese, settimana e giorno</li><li>Cartelle con note e allegati clinici</li><li>Export .ics e sincronizzazione iCloud</li></ul>
@@ -148,18 +148,18 @@ section.rm-section{padding:54px 0}
 <details><summary>ToyTell è disponibile anche su Android?</summary><p>Sì. ToyTell è disponibile su App Store per iPhone e su <a href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.toytell">Google Play</a> per Android.</p></details>
 <details><summary>DriveEV e StudioCal Android sono già scaricabili?</summary><p>DriveEV è in fase di test. StudioCal è disponibile su App Store, mentre la versione Android è ancora in fase di test su Play Console.</p></details>
 <details><summary>Le app RM Labs sono in italiano?</summary><p>Sì, le app RM Labs sono progettate in italiano, con testi e assistenza pensati per gli utenti italiani.</p></details>
-<details><summary>Come chiedo assistenza per un’app?</summary><p>Usa la <a href="/supporto/">pagina di supporto</a> oppure scrivi a <a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a> indicando il nome dell’app, il modello del telefono e una descrizione del problema.</p></details>
+<details><summary>Come chiedo assistenza per un’app?</summary><p>Usa la <a href="#contatti">sezione contatti</a> oppure scrivi a <a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a> indicando il nome dell’app, il modello del telefono e una descrizione del problema.</p></details>
 </div></section>
 <section id="contatti"><div class="rm-wrap"><div class="rm-contact">
 <p class="rm-eyebrow">Contatti</p><h2 style="font-family:Syne,sans-serif;font-size:2.2rem;margin:8px 0">Hai un problema vero da risolvere con un’app?</h2>
 <p style="line-height:1.65;color:#3d4b59;max-width:760px">Scrivi a Roberto Maricchiolo per assistenza sulle app RM Labs, proposte di collaborazione o sviluppo di un’applicazione su misura per la tua attività.</p>
-<div class="rm-actions"><a class="rm-btn" href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a><a class="rm-btn alt" href="/supporto/">Pagina di supporto</a></div>
+<div class="rm-actions"><a class="rm-btn" href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a><a class="rm-btn alt" href="#contatti">sezione contatti</a></div>
 </div></div></section>
 </main>
 <footer class="site-footer"><div class="container footer-grid">
 <div><strong>RMLABS Developer</strong><p>App italiane per problemi veri, di Roberto Maricchiolo.</p><p><a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a></p></div>
 <nav aria-label="App RM Labs"><a href="/dmicopilot/">DMi Copilot</a><a href="/driveev/">DriveEV</a><a href="/cooklity/">Cooklity</a><a href="/toytell/">ToyTell</a><a href="/scadmed/">ScadMed</a><a href="/studiocal/">StudioCal</a></nav>
-<nav aria-label="Collegamenti utili"><a href="/sviluppo-app/">Sviluppo app</a><a href="/supporto/">Supporto</a><a href="#faq">FAQ</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Collegamenti utili"><a href="/sviluppo-app/">Sviluppo app</a><a href="#contatti">Supporto</a><a href="#faq">FAQ</a><a href="#contatti">Contatti</a></nav>
 </div></footer>
 </body>
 </html>
