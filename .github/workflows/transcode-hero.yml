@@ -16,7 +16,6 @@ jobs:
       - name: Transcode hero video and normalize homepage images
         run: |
           set -e
-          ffprobe -hide_banner assets/rmlabs/hero-ecosistema.mp4
           ffmpeg -y -i assets/rmlabs/hero-ecosistema.mp4 -map 0:v:0 -map "0:a?" -vf "scale='min(1280,iw)':-2" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 23 -preset medium -c:a aac -b:a 128k -movflags +faststart assets/rmlabs/hero-ecosistema-h264.mp4
           mkdir -p assets/optimized/apps
           ffmpeg -y -ss 1 -i assets/rmlabs/hero-ecosistema-h264.mp4 -frames:v 1 -q:v 3 assets/optimized/hero-ecosistema-poster.jpg
@@ -27,10 +26,47 @@ jobs:
           ffmpeg -y -i assets/scadmed/hero.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/scadmed-card.jpg
           ffmpeg -y -i assets/studiocal/feat-overview.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/studiocal-card.jpg
           for f in assets/optimized/*.jpg assets/optimized/apps/*.jpg assets/rmlabs/hero-ecosistema-h264.mp4; do echo "== $f"; ls -lh "$f"; file "$f"; done
-      - name: Commit optimized media
+      - name: Point homepage to optimized media and working hero video
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          reps = [
+            ('url(/assets/rmlabs/hero-apps.jpg)', 'url(/assets/optimized/hero-ecosistema-poster.jpg?v=20261213)'),
+            ('poster="/assets/rmlabs/hero-apps.jpg"', 'poster="/assets/optimized/hero-ecosistema-poster.jpg?v=20261213"'),
+            ('preload="metadata"', 'preload="auto"'),
+            ('src="/assets/rmlabs/ecosystem.mp4"', 'src="/assets/rmlabs/hero-ecosistema-h264.mp4?v=20261213"'),
+            ('/assets/logo-mark.png?v=20260904', '/assets/logo-mark.png?v=20261213'),
+            ('/assets/apps/toytell-icon.jpg?v=20261126', '/assets/optimized/apps/toytell-icon.jpg?v=20261213'),
+            ('/assets/apps/dmicopilot-icon.jpg', '/assets/optimized/apps/dmicopilot-icon.jpg?v=20261213'),
+            ('/assets/apps/driveev-icon.jpg', '/assets/optimized/apps/driveev-icon.jpg?v=20261213'),
+            ('/assets/apps/cooklity-icon.jpg', '/assets/optimized/apps/cooklity-icon.jpg?v=20261213'),
+            ('/assets/apps/scadmed-icon.jpg', '/assets/optimized/apps/scadmed-icon.jpg?v=20261213'),
+            ('/assets/apps/studiocal-icon.jpg', '/assets/optimized/apps/studiocal-icon.jpg?v=20261213'),
+            ('/assets/screenshots/piano-nov2026.png"', '/assets/screenshots/piano-nov2026.png?v=20261213"'),
+            ('/assets/driveev/feature-percorso-new.jpg', '/assets/optimized/driveev-card.jpg?v=20261213'),
+            ('/assets/cooklity/hero.jpg', '/assets/optimized/cooklity-card.jpg?v=20261213'),
+            ('/assets/toytell/hero-new.jpg', '/assets/optimized/toytell-card.jpg?v=20261213'),
+            ('/assets/scadmed/hero.jpg', '/assets/optimized/scadmed-card.jpg?v=20261213'),
+            ('/assets/studiocal/feat-overview.jpg', '/assets/optimized/studiocal-card.jpg?v=20261213'),
+          ]
+          for old, new in reps:
+              if old in s:
+                  s = s.replace(old, new)
+                  print('replaced', old)
+              elif new in s:
+                  print('already', new)
+              else:
+                  raise SystemExit('NOT FOUND: ' + old)
+          p.write_text(s)
+          PY
+          grep -o 'src="[^"]*"' index.html
+          grep -o 'poster="[^"]*"' index.html
+      - name: Commit optimized media and homepage fix
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/optimized assets/rmlabs/hero-ecosistema-h264.mp4
-          git diff --cached --quiet || git commit -m "Add optimized homepage images and H.264 hero video"
+          git add assets/optimized assets/rmlabs/hero-ecosistema-h264.mp4 index.html
+          git diff --cached --quiet || git commit -m "Fix homepage hero video and image loading paths"
           git push
