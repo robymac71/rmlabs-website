@@ -38,7 +38,7 @@ jobs:
             ('preload="metadata"', 'preload="auto"'),
             ('src="/assets/rmlabs/ecosystem.mp4"', 'src="/assets/rmlabs/hero-ecosistema-h264.mp4?v=20261213"'),
             ('/assets/logo-mark.png?v=20260904', '/assets/logo-mark.png?v=20261213'),
-            ('/assets/apps/toytell-icon.jpg?v=20261126', '/assets/optimized/apps/toytell-icon.jpg?v=20261213'),
+            ('/assets/apps/toytell-icon.jpg?v=20261212b', '/assets/optimized/apps/toytell-icon.jpg?v=20261213'),
             ('/assets/apps/dmicopilot-icon.jpg', '/assets/optimized/apps/dmicopilot-icon.jpg?v=20261213'),
             ('/assets/apps/driveev-icon.jpg', '/assets/optimized/apps/driveev-icon.jpg?v=20261213'),
             ('/assets/apps/cooklity-icon.jpg', '/assets/optimized/apps/cooklity-icon.jpg?v=20261213'),
