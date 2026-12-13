@@ -1,520 +1,165 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RMLABS: app per BYD DM-i, auto elettriche, cucina, lezioni e famiglie</title>
-  <meta name="description" content="DMi Copilot per BYD DM-i con target SOC e CarPlay, DriveEV, Cooklity, StudioCal, ToyTell e ScadMed: app indipendenti RMLABS per mobilità, cucina, studio e famiglia.">
-  <meta name="keywords" content="sviluppo app, sviluppatore app, sviluppo applicazioni mobile, sviluppo app Nettuno, sviluppo app Anzio, sviluppo app Aprilia, sviluppo app Latina, sviluppo app Velletri, sviluppatore app Roma, sviluppo app Lazio, sviluppo app iOS, sviluppo app Android, Roberto Maricchiolo, RMLABS Developer">
-  <meta name="author" content="Roberto Maricchiolo">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://rmlabs.dev/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:site_name" content="RMLABS Developer">
-  <meta property="og:title" content="Sviluppo app iOS e Android · Nettuno, Latina, Roma · RMLABS Developer">
-  <meta property="og:description" content="Sviluppatore app mobile a Nettuno, Anzio, Aprilia, Latina, Velletri e Roma. App iOS e Android su misura, portfolio con prodotti reali su App Store e Google Play.">
-  <meta property="og:url" content="https://rmlabs.dev/">
-  <meta property="og:image" content="https://rmlabs.dev/assets/rmlabs/hero-apps.jpg?v=20261121b">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sviluppo app iOS e Android · RMLABS Developer">
-  <meta name="twitter:description" content="Sviluppatore app mobile a Nettuno, Anzio, Aprilia, Latina, Velletri e Roma. DMi Copilot, DriveEV, Cooklity, StudioCal, ToyTell, ScadMed.">
-  <meta name="twitter:image" content="https://rmlabs.dev/assets/rmlabs/hero-apps.jpg?v=20261121b">
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-  <link rel="alternate" hreflang="it" href="https://rmlabs.dev/">
-  <link rel="icon" href="/assets/logo-social.jpg" type="image/jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261201c">
-  <link rel="stylesheet" href="/css/themes.css?v=20261126e">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://rmlabs.dev/#website",
-        "url": "https://rmlabs.dev/",
-        "name": "RMLABS Developer",
-        "description": "Sviluppo app mobile a Nettuno, Anzio, Aprilia, Latina, Velletri e Roma. Portfolio di applicazioni iOS e Android di Roberto Maricchiolo: DMi Copilot, Cooklity, StudioCal, ToyTell, ScadMed.",
-        "publisher": { "@id": "https://rmlabs.dev/#organization" },
-        "inLanguage": "it-IT"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://rmlabs.dev/#organization",
-        "name": "RMLABS Developer",
-        "url": "https://rmlabs.dev",
-        "logo": "https://rmlabs.dev/assets/logo-mark.png",
-        "email": "rmlabs.dev@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Nettuno",
-          "addressRegion": "Lazio",
-          "addressCountry": "IT"
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Nettuno" },
-          { "@type": "City", "name": "Anzio" },
-          { "@type": "City", "name": "Aprilia" },
-          { "@type": "City", "name": "Latina" },
-          { "@type": "City", "name": "Velletri" },
-          { "@type": "City", "name": "Roma" },
-          { "@type": "AdministrativeArea", "name": "Lazio" },
-          { "@type": "Country", "name": "Italia" }
-        ],
-        "founder": { "@id": "https://rmlabs.dev/#person" }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rmlabs.dev/#person",
-        "name": "Roberto Maricchiolo",
-        "jobTitle": "Sviluppatore di app mobile",
-        "url": "https://rmlabs.dev/",
-        "email": "rmlabs.dev@gmail.com",
-        "worksFor": { "@id": "https://rmlabs.dev/#organization" },
-        "knowsAbout": ["Sviluppo app iOS", "Sviluppo app Android", "Swift", "Kotlin", "SwiftUI", "Jetpack Compose"]
-      },
-      {
-        "@type": "ProfessionalService",
-        "name": "RMLABS Developer — Sviluppo app mobile",
-        "url": "https://rmlabs.dev/sviluppo-app/",
-        "description": "Sviluppo applicazioni mobile su misura per iOS e Android a Nettuno, Anzio, Aprilia, Latina, Velletri, Roma e in tutta Italia.",
-        "email": "rmlabs.dev@gmail.com",
-        "areaServed": [
-          { "@type": "City", "name": "Nettuno" },
-          { "@type": "City", "name": "Anzio" },
-          { "@type": "City", "name": "Aprilia" },
-          { "@type": "City", "name": "Latina" },
-          { "@type": "City", "name": "Velletri" },
-          { "@type": "City", "name": "Roma" },
-          { "@type": "AdministrativeArea", "name": "Lazio" },
-          { "@type": "Country", "name": "Italia" }
-        ],
-        "provider": { "@id": "https://rmlabs.dev/#organization" },
-        "serviceType": ["Sviluppo app iOS", "Sviluppo app Android", "Pubblicazione App Store", "Pubblicazione Google Play"]
-      },
-      {
-        "@type": "ItemList",
-        "name": "App RMLABS Developer",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://rmlabs.dev/dmicopilot/", "name": "DMi Copilot" },
-          { "@type": "ListItem", "position": 2, "url": "https://rmlabs.dev/driveev/", "name": "DriveEV" },
-          { "@type": "ListItem", "position": 3, "url": "https://rmlabs.dev/cooklity/", "name": "Cooklity" },
-          { "@type": "ListItem", "position": 4, "url": "https://rmlabs.dev/studiocal/", "name": "StudioCal" },
-          { "@type": "ListItem", "position": 5, "url": "https://rmlabs.dev/toytell/", "name": "ToyTell" },
-          { "@type": "ListItem", "position": 6, "url": "https://rmlabs.dev/scadmed/", "name": "ScadMed" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Chi sviluppa le app RMLABS Developer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Roberto Maricchiolo, sviluppatore di app mobile a Nettuno (Roma, Lazio), attivo anche verso Anzio, Aprilia, Latina, Velletri e Roma. Sviluppa applicazioni native iOS e Android con Swift, Kotlin e pubblica su App Store e Google Play."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "RMLABS Developer realizza app su misura?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sì. Oltre alle app del portfolio, RMLABS Developer offre sviluppo app su misura per startup, professionisti e PMI. Dettagli su rmlabs.dev/sviluppo-app/."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quali app ha sviluppato Roberto Maricchiolo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "DMi Copilot (mobilità BYD), Cooklity (cucina con IA), StudioCal (agenda studi professionali), ToyTell (fiabe per famiglie) e ScadMed (armadietto medicinali, agenda assunzioni e scadenze), disponibili su App Store e/o Google Play."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "In quali città operate per lo sviluppo app?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Base a Nettuno; copertura su Anzio, Aprilia, Latina, Velletri, Roma e Lazio, più lavoro in remoto in tutta Italia."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-  <!-- Google Search Console: aggiungi <meta name="google-site-verification" content="CODICE" /> subito sopra </head> -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM Labs · App italiane per problemi veri</title>
+<meta name="description" content="RM Labs crea app italiane per problemi veri: DMi Copilot per BYD DM-i, DriveEV per viaggi in auto elettrica, Cooklity in cucina, ToyTell per fiabe in famiglia, ScadMed per medicinali e StudioCal per studi professionali.">
+<meta name="keywords" content="app italiane, DMi Copilot BYD DM-i, DriveEV auto elettrica, Cooklity ricette, ToyTell fiabe bambini, ScadMed scadenze medicinali, StudioCal agenda studio, RMLABS Developer">
+<meta name="author" content="Roberto Maricchiolo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rmlabs.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="RMLABS Developer">
+<meta property="og:title" content="RM Labs · App italiane per problemi veri">
+<meta property="og:description" content="Sei app indipendenti nate da problemi reali: mobilità elettrica e ibrida, cucina, fiabe per bambini, medicinali e agenda professionale.">
+<meta property="og:url" content="https://rmlabs.dev/">
+<meta property="og:image" content="https://rmlabs.dev/assets/rmlabs/hero-apps.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RM Labs · App italiane per problemi veri">
+<meta name="twitter:description" content="DMi Copilot, DriveEV, Cooklity, ToyTell, ScadMed e StudioCal: app indipendenti di Roberto Maricchiolo.">
+<meta name="twitter:image" content="https://rmlabs.dev/assets/rmlabs/hero-apps.jpg">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<link rel="alternate" hreflang="it" href="https://rmlabs.dev/">
+<link rel="icon" href="/assets/logo-social.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261201c">
+<link rel="stylesheet" href="/css/themes.css?v=20261126e">
+<style>
+body{background:#f4f6f8;color:#17212b;font-family:Figtree,system-ui,sans-serif}
+.rm-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.rm-hero{padding:64px 0 34px;background:linear-gradient(180deg,#eaf3f2,#f4f6f8)}
+.rm-eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#0b7a6e;font-size:.82rem}
+.rm-hero h1{font-family:Syne,sans-serif;font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;margin:14px 0 18px;max-width:900px}
+.rm-hero .lead{font-size:1.25rem;line-height:1.55;max-width:820px;color:#3d4b59}
+.rm-video{margin:34px 0 10px;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(20,40,60,.18);background:#10202b}
+.rm-video video{display:block;width:100%;height:auto;max-height:620px;object-fit:cover}
+.rm-icons{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:28px 0 8px}
+.rm-icons a{background:#fff;border:1px solid #dde5ea;border-radius:18px;padding:16px 8px;text-align:center;text-decoration:none;color:#17212b;font-weight:700}
+.rm-icons img{width:64px;height:64px;border-radius:15px;object-fit:cover;display:block;margin:0 auto 9px}
+.rm-icons span{display:block;font-size:.92rem}.rm-icons small{color:#61707f;font-weight:500}
+section.rm-section{padding:54px 0}
+.rm-section h2{font-family:Syne,sans-serif;font-size:clamp(2rem,4vw,3rem);margin:0 0 12px}
+.rm-intro{font-size:1.12rem;line-height:1.6;color:#3d4b59;max-width:860px}
+.rm-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;background:#10202b;color:#fff;border-radius:28px;padding:38px;margin-top:28px}
+.rm-feature img.shot{width:100%;border-radius:20px;display:block}
+.rm-feature h3{font-family:Syne,sans-serif;font-size:2.4rem;margin:10px 0}.rm-feature p{line-height:1.65;color:#d7e3ea}
+.rm-feature .icon{width:72px;height:72px;border-radius:17px;vertical-align:middle}
+.rm-badge{display:inline-block;background:#19b8a6;color:#06231f;font-weight:800;border-radius:999px;padding:6px 12px;font-size:.82rem}
+.rm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
+.rm-card{background:#fff;border:1px solid #dde5ea;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.rm-card .phone{background:#e9eff3;padding:18px;display:flex;justify-content:center}
+.rm-card .phone img{width:100%;height:340px;object-fit:contain;border-radius:16px}
+.rm-card .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.rm-card h3{font-family:Syne,sans-serif;font-size:1.9rem;margin:0;display:flex;align-items:center;gap:12px}
+.rm-card h3 img{width:52px;height:52px;border-radius:13px;object-fit:cover}
+.rm-card p{line-height:1.62;color:#3d4b59;margin:0}.rm-card ul{margin:0;padding-left:20px;line-height:1.55;color:#3d4b59}
+.rm-avail{font-weight:700;color:#0b7a6e}.rm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.rm-btn{display:inline-block;background:#0b7a6e;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px}
+.rm-btn.alt{background:#17212b}.rm-btn.light{background:#e6f4f1;color:#075e54!important}
+.rm-faq details{background:#fff;border:1px solid #dde5ea;border-radius:16px;padding:18px 20px;margin:12px 0}
+.rm-faq summary{font-weight:800;cursor:pointer;font-size:1.05rem}.rm-faq p{line-height:1.62;color:#3d4b59}
+.rm-contact{background:#e6f4f1;border-radius:26px;padding:34px;margin:20px 0 60px}
+@media(max-width:820px){.rm-icons{grid-template-columns:repeat(3,1fr)}.rm-feature,.rm-grid{grid-template-columns:1fr}.rm-feature{padding:24px}.rm-card .phone img{height:300px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rmlabs.dev/#website","url":"https://rmlabs.dev/","name":"RMLABS Developer","description":"App italiane per problemi veri: DMi Copilot, DriveEV, Cooklity, ToyTell, ScadMed e StudioCal.","inLanguage":"it-IT","publisher":{"@id":"https://rmlabs.dev/#organization"}},{"@type":"Organization","@id":"https://rmlabs.dev/#organization","name":"RMLABS Developer","url":"https://rmlabs.dev","logo":"https://rmlabs.dev/assets/logo-mark.png","email":"rmlabs.dev@gmail.com","founder":{"@type":"Person","name":"Roberto Maricchiolo"},"address":{"@type":"PostalAddress","addressLocality":"Nettuno","addressRegion":"Lazio","addressCountry":"IT"}},{"@type":"ItemList","name":"Le app RM Labs","itemListElement":[{"@type":"ListItem","position":1,"name":"DMi Copilot","url":"https://rmlabs.dev/dmicopilot/"},{"@type":"ListItem","position":2,"name":"DriveEV","url":"https://rmlabs.dev/driveev/"},{"@type":"ListItem","position":3,"name":"Cooklity","url":"https://rmlabs.dev/cooklity/"},{"@type":"ListItem","position":4,"name":"ToyTell","url":"https://rmlabs.dev/toytell/"},{"@type":"ListItem","position":5,"name":"ScadMed","url":"https://rmlabs.dev/scadmed/"},{"@type":"ListItem","position":6,"name":"StudioCal","url":"https://rmlabs.dev/studiocal/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DMi Copilot funziona con Android Auto?","acceptedAnswer":{"@type":"Answer","text":"No. DMi Copilot è disponibile su iPhone con Apple CarPlay e su Android come app telefono; la versione per Android Auto non è disponibile perché non è stata autorizzata."}},{"@type":"Question","name":"ToyTell è disponibile anche su Android?","acceptedAnswer":{"@type":"Answer","text":"Sì, ToyTell è disponibile su App Store e su Google Play."}},{"@type":"Question","name":"Come contatto RM Labs?","acceptedAnswer":{"@type":"Answer","text":"Puoi scrivere a rmlabs.dev@gmail.com oppure usare la pagina di supporto del sito."}}]}]}
+</script>
 </head>
-<body class="theme-home">
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="/">
-        <img class="brand-mark" src="/assets/logo-mark.png?v=20260904" width="44" height="44" alt="rmlabs">
-        <span class="brand-text">
-          <span class="brand-name"><span class="brand-rmlabs">rmlabs</span><span class="brand-developer">developer</span></span>
-          <small>&lt;/&gt; App Development Studio</small>
-        </span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Apri menu">Menu</button>
-      <ul class="nav-links">
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="/sviluppo-app/">Sviluppo app</a></li>
-        <li><a href="/offerte/">Offerte</a></li>
-        <li><a href="/dmicopilot/">DMi Copilot</a></li>
-        <li><a href="/driveev/">DriveEV</a></li>
-        <li><a href="/cooklity/">Cooklity</a></li>
-        <li><a href="/studiocal/">StudioCal</a></li>
-        <li><a href="/toytell/">ToyTell</a></li>
-        <li><a href="/scadmed/">ScadMed</a></li>
-        <li><a href="#assistenza">Assistenza</a></li>
-        <li><a href="#contatti">Contatti</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero hero--wide-banner">
-      <div class="container hero-wide">
-        <div class="hero-banner-wide hero-banner-wide--video">
-          <video
-            id="hero-ecosistema-video"
-            class="hero-banner-video"
-            width="1600"
-            height="900"
-            autoplay
-            loop
-            playsinline
-            preload="auto"
-            poster="/assets/rmlabs/hero-ecosistema-poster.jpg?v=20261126"
-          >
-            <source src="/assets/rmlabs/hero-ecosistema.mp4?v=20261126" type="video/mp4">
-          </video>
-          <button type="button" class="hero-video-sound" id="hero-ecosistema-sound" aria-pressed="false">
-            Attiva audio
-          </button>
-        </div>
-        <div class="hero-wide-copy">
-          <div class="eyebrow">Sviluppo app · Nettuno, Anzio, Latina, Roma · iOS &amp; Android</div>
-          <h1>Sviluppo app iOS e Android — dal brief allo store</h1>
-          <p class="lead">
-            <strong>RMLABS Developer</strong> è lo studio di <strong>Roberto Maricchiolo</strong> a <strong>Nettuno</strong>.
-            Progetto e pubblico app native per <strong>iPhone</strong> e <strong>Android</strong>, con prodotti già su
-            <strong>App Store</strong> e <strong>Google Play</strong> — e sviluppo su misura per PMI e professionisti.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="/sviluppo-app/">Sviluppo app su misura</a>
-            <a class="btn btn-secondary" href="#app">Portfolio app</a>
-          </div>
-          <div class="studio-strip" aria-hidden="false">
-            <figure>
-              <img src="/assets/rmlabs/banner-smart.jpg?v=20261121b" width="1200" height="675" alt="Sviluppiamo app smart con RMLABS">
-            </figure>
-            <figure>
-              <img src="/assets/rmlabs/banner-store.jpg?v=20261121b" width="800" height="600" alt="Dall’idea agli Store ufficiali">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="app">
-      <div class="container">
-        <div class="section-header">
-          <h2>Le app</h2>
-          <p>Prodotti attivi e in evoluzione. Ogni app ha la propria pagina con funzionalità, download e assistenza.</p>
-        </div>
-        <div class="cards">
-          <article class="card app-card app-card-rich" id="offerte-card">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/offers/dmicopilot-dicembre50.jpg?v=20261201" alt="Offerte RMLABS in corso">
-            </figure>
-            <div class="app-card-body">
-              <h3>Offerte</h3>
-              <p>Tutte le promozioni attive in questo momento sulle app RMLABS. Le offerte scadute spariscono automaticamente.</p>
-              <div class="app-meta">
-                <span class="tag">In corso</span><span class="tag">DMi −50%</span><span class="tag">1 mese gratis</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/offerte/">Vedi offerte</a>
-                <a class="btn btn-secondary" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6779566232&amp;code=DICEMBRE50" target="_blank" rel="noopener noreferrer">iPhone DICEMBRE50</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/dmicopilot/feat-01.jpg?v=20261126e" alt="Schermata DMi Copilot — piano di viaggio">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/dmicopilot-icon.jpg?v=20261114" alt="Nuovo logo DMi Copilot">
-              <h3>DMi Copilot</h3>
-              <p>Il copilota indipendente per la tua <strong>BYD DM-i</strong>: flusso <strong>Dove → Opzioni → Piano</strong>, batteria e benzina, ricariche, import Maps, due veicoli e CarPlay (Android Auto non autorizzata perché distoglie l’attenzione dalla guida) — mentre Mappe o Waze restano al posto di guida. Base gratuita, Pro opzionale.</p>
-              <div class="app-meta">
-                <span class="tag">Nuova UI</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">CarPlay</span><span class="tag">Free/Pro</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/dmicopilot/">Scopri</a>
-                <a class="btn btn-secondary" href="/dmicopilot/supporto.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/driveev/feature-percorso-new.jpg?v=20261126e" alt="Schermata DriveEV — scelta percorso">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/driveev-icon.jpg" alt="Icona DriveEV">
-              <h3>DriveEV</h3>
-              <p>Il copilota per <strong>EV di ogni marca</strong>: percorso, batteria e strategia di ricarica, colonnine, soste, Garage con promemoria e meteo. Gratis da scaricare; <strong>DriveEV Pro</strong> opzionale. Su <strong>iOS</strong> e <strong>Android</strong>.</p>
-              <div class="app-meta">
-                <span class="tag">EV</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Pro</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/driveev/">Scopri</a>
-                <a class="btn btn-secondary" href="/driveev/supporto.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/cooklity/feat-01.jpg?v=20261203a" alt="Schermata Cooklity — ricette e Chef IA">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/cooklity-icon.jpg" alt="Icona arancione piena di Cooklity">
-              <h3>Cooklity</h3>
-              <p>Quando il frigo è mezzo vuoto o la ricetta è per quattro e siete in sei: <strong>Chef IA</strong>, dosi scalate, import da foto/web e modalità cucina a mani libere.</p>
-              <div class="app-meta">
-                <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Pro</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/cooklity/">Scopri</a>
-                <a class="btn btn-secondary" href="/cooklity/supporto.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/studiocal/feat-overview.jpg?v=20261126m" alt="Schermata StudioCal — calendario professionale">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/studiocal-icon.jpg" alt="Icona StudioCal">
-              <h3>StudioCal</h3>
-              <p>L’agenda dello studio: visite, pazienti, allegati clinici, ricorrenze e export <strong>.ics</strong> — pensata per la giornata tra una seduta e l’altra, non per fogli sparsi.</p>
-              <div class="app-meta">
-                <span class="tag">iOS</span><span class="tag">Android (test)</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/studiocal/">Scopri</a>
-                <a class="btn btn-secondary" href="/studiocal/supporto.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/toytell/feat-01.jpg?v=20261212a" alt="Schermata ToyTell — fiabe inventate insieme">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/toytell-icon.jpg?v=20261212b" alt="Icona ToyTell">
-              <h3>ToyTell</h3>
-              <p>Fiabe in italiano inventate <strong>insieme</strong>, dal peluche o dal disegno del bambino: storie da leggere ad alta voce, da salvare nel libro di famiglia e — se volete — da ascoltare con la vostra voce.</p>
-              <div class="app-meta">
-                <span class="tag">iOS</span><span class="tag">Solo App Store</span><span class="tag">Famiglie</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/toytell/">Scopri</a>
-                <a class="btn btn-secondary" href="/toytell/supporto.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-          <article class="card app-card app-card-rich">
-            <figure class="app-card-media">
-              <img class="app-card-thumb" src="/assets/scadmed/feat-01.jpg?v=20261126n" alt="Schermata ScadMed — armadietto medicinali">
-            </figure>
-            <div class="app-card-body">
-              <img class="app-icon" src="/assets/apps/scadmed-icon.jpg" alt="Icona ScadMed">
-              <h3>ScadMed</h3>
-              <p>L’armadietto di casa in ordine: scadenze, ricerca AIFA, categorie per uso, <strong>agenda assunzioni</strong> e trasferimento tra iPhone e Android — senza account obbligatorio.</p>
-              <div class="app-meta">
-                <span class="tag">App Store</span><span class="tag">Google Play</span><span class="tag">iOS &amp; Android</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="/scadmed/">Scopri</a>
-                <a class="btn btn-secondary" href="/scadmed/support.html">Supporto</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sviluppo">
-      <div class="container">
-        <div class="section-header">
-          <h2>Sviluppo app su misura</h2>
-          <p>Hai un’idea per un’app? Dalla consulenza al rilascio negli store, con Swift su iOS e Kotlin su Android.</p>
-        </div>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>App iOS e Android</strong>
-            <span>Sviluppo nativo con SwiftUI e Jetpack Compose. Una o entrambe le piattaforme, con parità funzionale.</span>
-          </div>
-          <div class="feature">
-            <strong>Pubblicazione negli store</strong>
-            <span>Supporto a App Store Connect e Google Play: build, privacy, screenshot e revisioni.</span>
-          </div>
-          <div class="feature">
-            <strong>Portfolio dimostrabile</strong>
-            <span>App già pubblicate e aggiornate: non solo promesse, ma prodotti scaricabili dagli store.</span>
-          </div>
-        </div>
-        <p style="text-align:center;margin-top:1.5rem;">
-          <a class="btn btn-primary" href="/sviluppo-app/">Scopri i servizi di sviluppo app →</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-header">
-          <h2>Come lavoriamo</h2>
-          <p>Niente account obbligatori, niente pubblicità invasive: app focalizzate sul problema da risolvere.</p>
-        </div>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>Privacy first</strong>
-            <span>Dati sensibili preferibilmente sul dispositivo. Niente account obbligatori né pubblicità invasive.</span>
-          </div>
-          <div class="feature">
-            <strong>Parità iOS + Android</strong>
-            <span>Stessi flussi e testi in italiano su entrambe le piattaforme, dove il prodotto lo prevede.</span>
-          </div>
-          <div class="feature">
-            <strong>Miglioramento continuo</strong>
-            <span>Feedback degli utenti e prove sul campo guidano ogni aggiornamento.</span>
-          </div>
-          <div class="feature">
-            <strong>Supporto diretto</strong>
-            <span>Assistenza via email con risposta entro 24–48 ore lavorative.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="assistenza">
-      <div class="container">
-        <div class="section-header">
-          <h2>Assistenza per app</h2>
-          <p>FAQ, contatti e documenti legali — una pagina dedicata per ogni prodotto.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <h3>DMi Copilot</h3>
-            <p>App indipendente per BYD DM-i: base gratuita e Pro (mensile, annuale o a vita), CarPlay e sync BYD. Android Auto non autorizzata perché distoglie l’attenzione dalla guida.</p>
-            <p style="margin-top:0.75rem;"><a href="/dmicopilot/supporto.html">Vai al supporto →</a></p>
-          </article>
-          <article class="card">
-            <h3>Cooklity</h3>
-            <p>Chef IA, limiti free e Cooklity Pro (3,99&nbsp;€/mese o 19,99&nbsp;€ a vita).</p>
-            <p style="margin-top:0.75rem;"><a href="/cooklity/supporto.html">Vai al supporto →</a></p>
-          </article>
-          <article class="card">
-            <h3>StudioCal</h3>
-            <p>Calendario, iCloud, export .ics e StudioCal Pro.</p>
-            <p style="margin-top:0.75rem;"><a href="/studiocal/supporto.html">Vai al supporto →</a></p>
-          </article>
-          <article class="card">
-            <h3>ToyTell</h3>
-            <p>Fiabe da inventare insieme, libro delle storie, Deluxe e assistenza famiglie.</p>
-            <p style="margin-top:0.75rem;"><a href="/toytell/supporto.html">Vai al supporto →</a></p>
-          </article>
-          <article class="card">
-            <h3>ScadMed</h3>
-            <p>Armadietto medicinali, ricerca AIFA, categorie terapeutiche e ScadMed Plus.</p>
-            <p style="margin-top:0.75rem;"><a href="/scadmed/support.html">Vai al supporto →</a></p>
-          </article>
-          <article class="card">
-            <h3>DriveEV</h3>
-            <p>Pianificazione EV, colonnine, Garage e meteo — free e DriveEV Pro.</p>
-            <p style="margin-top:0.75rem;"><a href="/driveev/supporto.html">Vai al supporto →</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <h2>Domande frequenti</h2>
-          <p>Informazioni su sviluppo app, portfolio e collaborazioni.</p>
-        </div>
-        <div class="faq">
-          <details>
-            <summary>Roberto Maricchiolo è uno sviluppatore di app?</summary>
-            <p>Sì. Roberto Maricchiolo è <strong>sviluppatore di app mobile</strong> a <strong>Nettuno</strong>, fondatore di RMLABS Developer. Opera anche verso <strong>Anzio</strong>, <strong>Aprilia</strong>, <strong>Latina</strong>, <strong>Velletri</strong> e <strong>Roma</strong>. Sviluppa applicazioni native per iOS e Android e le pubblica su App Store e Google Play.</p>
-          </details>
-          <details>
-            <summary>In quali città operate?</summary>
-            <p>Base a <strong>Nettuno</strong>; copertura su <strong>Anzio</strong>, <strong>Aprilia</strong>, <strong>Latina</strong>, <strong>Velletri</strong>, <strong>Roma</strong> e Lazio, più lavoro in remoto in tutta Italia.</p>
-          </details>
-          <details>
-            <summary>Realizzate app su commissione?</summary>
-            <p>Sì. Oltre alle app del portfolio, offro <a href="/sviluppo-app/">sviluppo app su misura</a> per startup, professionisti e PMI. Scrivi a <a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a> per un preventivo.</p>
-          </details>
-          <details>
-            <summary>Quali tecnologie usate per lo sviluppo app?</summary>
-            <p><strong>iOS:</strong> Swift e SwiftUI. <strong>Android:</strong> Kotlin e Jetpack Compose. Codice nativo per prestazioni, accesso alle API di sistema e integrazioni come CarPlay, mappe e notifiche.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="contatti">
-      <div class="container">
-        <div class="contact-box">
-          <h2>Contatti</h2>
-          <p class="lead" style="margin-bottom:0.75rem;">
-            Per <strong>sviluppo app</strong>, supporto tecnico, collaborazioni o informazioni sulle app:
-          </p>
-          <p style="font-size:1.2rem;margin:0;">
-            <a href="mailto:rmlabs.dev@gmail.com"><strong>rmlabs.dev@gmail.com</strong></a>
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>RMLABS Developer</strong><br>
-        Roberto Maricchiolo · Nettuno · Anzio · Latina · Roma · rmlabs.dev
-      </div>
-      <div class="footer-links">
-        <a href="/sviluppo-app/">Sviluppo app</a>
-        <a href="/offerte/">Offerte</a>
-        <a href="/dmicopilot/">DMi Copilot</a>
-        <a href="/driveev/">DriveEV</a>
-        <a href="/cooklity/">Cooklity</a>
-        <a href="/studiocal/">StudioCal</a>
-        <a href="/toytell/">ToyTell</a>
-        <a href="/scadmed/">ScadMed</a>
-        <a href="/dmicopilot/supporto.html">DMi Copilot</a>
-        <a href="/driveev/supporto.html">DriveEV</a>
-        <a href="/cooklity/supporto.html">Cooklity</a>
-        <a href="/studiocal/supporto.html">StudioCal</a>
-        <a href="/toytell/supporto.html">ToyTell</a>
-        <a href="/scadmed/support.html">ScadMed</a>
-        <a href="mailto:rmlabs.dev@gmail.com">Email</a>
-      </div>
-    </div>
-    <div class="container legal-note">
-      DMi Copilot è un’app indipendente, non affiliata né approvata da BYD Company Limited.
-    </div>
-  </footer>
-
-  <script src="/js/main.js?v=20261201c" defer></script>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="/"><img src="/assets/logo-mark.png" alt="RM Labs" width="42" height="42"><span><strong>rmlabs</strong>developer<small>APP DEVELOPMENT STUDIO</small></span></a>
+<nav class="main-nav" aria-label="Navigazione principale"><a href="#app">App</a><a href="/dmicopilot/">DMi Copilot</a><a href="#faq">FAQ</a><a href="/supporto/">Supporto</a><a href="#contatti">Contatti</a></nav>
+</div></header>
+<main>
+<section class="rm-hero"><div class="rm-wrap">
+<p class="rm-eyebrow">RM Labs · Roberto Maricchiolo · Italia</p>
+<h1>App italiane per problemi veri</h1>
+<p class="lead">Sei app indipendenti nate da situazioni concrete: gestire una BYD DM-i in viaggio, pianificare soste in auto elettrica, cucinare con quello che c’è in frigo, inventare fiabe con i bambini, tenere in ordine i medicinali e organizzare l’agenda di uno studio professionale.</p>
+<div class="rm-video"><video autoplay muted loop playsinline controls poster="/assets/rmlabs/hero-ecosistema-poster.jpg" aria-label="Video dell’ecosistema di app RM Labs"><source src="/assets/rmlabs/hero-ecosistema.mp4" type="video/mp4"></video></div>
+<nav class="rm-icons" aria-label="Le sei app RM Labs">
+<a href="#dmicopilot"><img src="/assets/apps/icon-dmicopilot.png" alt="Icona DMi Copilot"><span>DMi Copilot</span><small>BYD DM-i</small></a>
+<a href="#driveev"><img src="/assets/apps/icon-driveev.png" alt="Icona DriveEV"><span>DriveEV</span><small>Auto elettrica</small></a>
+<a href="#cooklity"><img src="/assets/apps/icon-cooklity.png" alt="Icona Cooklity"><span>Cooklity</span><small>Cucina</small></a>
+<a href="#toytell"><img src="/assets/apps/icon-toytell.png" alt="Icona ToyTell"><span>ToyTell</span><small>Fiabe</small></a>
+<a href="#scadmed"><img src="/assets/apps/icon-scadmed.png" alt="Icona ScadMed"><span>ScadMed</span><small>Medicinali</small></a>
+<a href="#studiocal"><img src="/assets/apps/icon-studiocal.png" alt="Icona StudioCal"><span>StudioCal</span><small>Studio</small></a>
+</nav>
+</div></section>
+<section class="rm-section" id="app"><div class="rm-wrap">
+<p class="rm-eyebrow">In evidenza</p><h2>DMi Copilot, il copilota per la tua BYD DM-i</h2>
+<p class="rm-intro">L’app di punta dell’ecosistema RM Labs: pensata per chi guida una BYD ibrida plug-in DM-i e vuole decidere con calma quando usare la batteria, quando conservarla e con quale percentuale di carica arrivare a destinazione.</p>
+<article class="rm-feature" id="dmicopilot">
+<div><span class="rm-badge">IN EVIDENZA · iOS E ANDROID</span>
+<h3><img class="icon" src="/assets/apps/icon-dmicopilot.png" alt=""> DMi Copilot</h3>
+<p>Imposti partenza, destinazione e target SOC — la percentuale di batteria con cui vuoi arrivare — e DMi Copilot suggerisce la strategia di guida tra modalità EV, HEV e SAVE lungo il percorso. Il piano tiene conto del tragitto e delle soste, così la carica elettrica viene usata dove conviene davvero e non si esaurisce nei primi chilometri.</p>
+<p>Su iPhone l’app è disponibile anche su <strong>Apple CarPlay</strong>, con le informazioni essenziali sullo schermo dell’auto. Su Android è disponibile come app per telefono: <strong>la versione per Android Auto non è disponibile</strong>, perché non è stata autorizzata. DMi Copilot è uno strumento di pianificazione e non sostituisce le indicazioni del veicolo né le decisioni di chi guida.</p>
+<div class="rm-actions"><a class="rm-btn" href="/dmicopilot/">Scopri DMi Copilot</a><a class="rm-btn light" href="https://apps.apple.com/it/app/dmi-copilot/id6759258224">App Store</a><a class="rm-btn light" href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.dmicopilot">Google Play</a></div></div>
+<img class="shot" src="/assets/dmicopilot-hero-carplay.png" alt="DMi Copilot su iPhone e Apple CarPlay per BYD DM-i" loading="lazy">
+</article>
+</div></section>
+<section class="rm-section" style="padding-top:0"><div class="rm-wrap">
+<p class="rm-eyebrow">L’ecosistema</p><h2>Altre cinque app, cinque problemi quotidiani</h2>
+<p class="rm-intro">Ogni app RM Labs affronta un compito preciso, con schermate chiare e testi in italiano. Qui sotto trovi cosa fa ciascuna, per chi è pensata e dove è disponibile: le pagine dedicate raccolgono funzioni, schermate, privacy e assistenza.</p>
+<div class="rm-grid">
+<article class="rm-card" id="driveev"><div class="phone"><img src="/assets/driveev/feature-percorso-new.jpg" alt="DriveEV sullo smartphone: percorso, colonnine e soste per auto elettrica" loading="lazy"></div><div class="body">
+<h3><img src="/assets/apps/icon-driveev.png" alt="">DriveEV</h3>
+<p><strong>Pianifica il viaggio in auto elettrica senza ansia da ricarica.</strong> DriveEV aiuta a preparare il percorso indicando soste e colonnine lungo la strada, con il Garage per salvare le proprie auto e le loro caratteristiche e informazioni meteo utili prima di partire.</p>
+<p>È pensata per chi usa l’auto elettrica ogni giorno e per chi affronta viaggi più lunghi: invece di improvvisare le ricariche, si parte sapendo dove fermarsi. I dati su colonnine e disponibilità possono cambiare, quindi DriveEV va usato come supporto alla pianificazione, verificando sempre le informazioni aggiornate prima della sosta.</p>
+<ul><li>Percorsi e soste di ricarica pianificate</li><li>Garage con le proprie auto elettriche</li><li>Meteo lungo il tragitto</li></ul>
+<p class="rm-avail">In fase di test</p><div class="rm-actions"><a class="rm-btn" href="/driveev/">Scopri DriveEV</a></div></div></article>
+<article class="rm-card" id="cooklity"><div class="phone"><img src="/assets/cooklity/hero.jpg" alt="Cooklity sullo smartphone: assistente in cucina con Chef IA" loading="lazy"></div><div class="body">
+<h3><img src="/assets/apps/icon-cooklity.png" alt="">Cooklity</h3>
+<p><strong>L’assistente in cucina che parte da quello che hai già.</strong> Cooklity aiuta a decidere cosa cucinare con gli ingredienti in frigo e in dispensa, propone ricette con l’aiuto dello Chef IA e permette di importare e organizzare le proprie ricette in un unico posto.</p>
+<p>È pensata per chi arriva a casa la sera senza idee, per chi vuole sprecare meno cibo e per chi raccoglie ricette da siti, foto e appunti sparsi. Le proposte dello Chef IA sono suggerimenti da adattare ai propri gusti, alle intolleranze e alle esigenze alimentari personali.</p>
+<ul><li>Idee ricette dagli ingredienti disponibili</li><li>Chef IA e importazione ricette</li><li>Ricettario personale organizzato</li></ul>
+<p class="rm-avail">Disponibile su App Store</p><div class="rm-actions"><a class="rm-btn" href="/cooklity/">Scopri Cooklity</a></div></div></article>
+<article class="rm-card" id="toytell"><div class="phone"><img src="/assets/toytell/hero-new.jpg" alt="ToyTell sullo smartphone: fiabe inventate insieme tra genitore e bambino" loading="lazy"></div><div class="body">
+<h3><img src="/assets/apps/icon-toytell.png" alt="">ToyTell</h3>
+<p><strong>Fiabe inventate insieme, tra genitore e bambino.</strong> ToyTell trasforma un’idea, un personaggio o persino una foto di un giocattolo in una storia da leggere insieme, con illustrazioni e una libreria personale dove ritrovare le fiabe create in famiglia.</p>
+<p>È pensata per il momento della buonanotte e per i pomeriggi creativi: il bambino suggerisce, il genitore guida, e la storia nasce a quattro mani invece di essere soltanto guardata. ToyTell è disponibile sia su iPhone sia su Android.</p>
+<ul><li>Storie create da idee, personaggi e foto</li><li>Illustrazioni e libreria delle fiabe</li><li>Da leggere insieme, genitore e bambino</li></ul>
+<p class="rm-avail">Disponibile su App Store e Google Play</p><div class="rm-actions"><a class="rm-btn" href="/toytell/">Scopri ToyTell</a><a class="rm-btn alt" href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.toytell">Google Play</a></div></div></article>
+<article class="rm-card" id="scadmed"><div class="phone"><img src="/assets/scadmed/hero.jpg" alt="ScadMed sullo smartphone: armadietto dei medicinali con scadenze in ordine" loading="lazy"></div><div class="body">
+<h3><img src="/assets/apps/icon-scadmed.png" alt="">ScadMed</h3>
+<p><strong>L’armadietto dei medicinali, finalmente in ordine.</strong> ScadMed cataloga i farmaci di casa con le loro date di scadenza e aiuta a capire a colpo d’occhio cosa sta per scadere, cosa è già scaduto e cosa manca, prima di ritrovarsi senza il medicinale che serve.</p>
+<p>È pensata per famiglie, caregiver e per chi gestisce terapie di genitori anziani: un inventario semplice da aggiornare quando si compra una nuova confezione. ScadMed è uno strumento organizzativo e non sostituisce il parere di medico o farmacista.</p>
+<ul><li>Inventario medicinali con scadenze</li><li>Avvisi su farmaci in scadenza o scaduti</li><li>Utile per famiglie e caregiver</li></ul>
+<p class="rm-avail">Disponibile su App Store</p><div class="rm-actions"><a class="rm-btn" href="/scadmed/">Scopri ScadMed</a></div></div></article>
+<article class="rm-card" id="studiocal"><div class="phone"><img src="/assets/studiocal/feat-overview.jpg" alt="StudioCal sullo smartphone: calendario visite e agenda dello studio" loading="lazy"></div><div class="body">
+<h3><img src="/assets/apps/icon-studiocal.png" alt="">StudioCal</h3>
+<p><strong>L’agenda dello studio, tra una visita e l’altra.</strong> StudioCal riunisce calendario delle visite, anagrafica pazienti o studenti, note e allegati come foto, radiografie e PDF collegati agli appuntamenti, senza dover tornare ogni volta al computer della reception.</p>
+<p>Con l’abbonamento Pro si sbloccano export completo in formato .ics per la segreteria e integrazione con il Calendario iOS; i dati possono sincronizzarsi tramite iCloud (CloudKit) tra iPhone e iPad. È pensata per studi professionali, sanitari e per chi organizza lezioni e appuntamenti ricorrenti.</p>
+<ul><li>Calendario visite mese, settimana e giorno</li><li>Cartelle con note e allegati clinici</li><li>Export .ics e sincronizzazione iCloud</li></ul>
+<p class="rm-avail">Disponibile su App Store · Android in test</p><div class="rm-actions"><a class="rm-btn" href="/studiocal/">Scopri StudioCal</a></div></div></article>
+<article class="rm-card"><div class="phone"><img src="/assets/rmlabs/hero-apps.jpg" alt="Le app RM Labs su smartphone" loading="lazy"></div><div class="body">
+<h3>Un unico sviluppatore, un unico criterio</h3>
+<p>RM Labs è lo studio indipendente di <strong>Roberto Maricchiolo</strong>, sviluppatore italiano. Ogni app nasce da un problema osservato nella vita reale, viene provata sul campo e aggiornata ascoltando chi la usa ogni giorno.</p>
+<p>Accanto alle app pubblicate, RM Labs realizza anche applicazioni iOS e Android su misura per attività e professionisti, da Nettuno e dal Lazio a tutta Italia.</p>
+<div class="rm-actions"><a class="rm-btn" href="/sviluppo-app/">Sviluppo app su misura</a><a class="rm-btn light" href="#contatti">Parliamone</a></div></div></article>
+</div></div></section>
+<section class="rm-section rm-faq" id="faq" style="padding-top:0"><div class="rm-wrap">
+<p class="rm-eyebrow">Domande frequenti</p><h2>FAQ sulle app RM Labs</h2>
+<details><summary>DMi Copilot funziona con Android Auto?</summary><p>No. DMi Copilot è disponibile su iPhone con Apple CarPlay e su Android come app per telefono. La versione per <strong>Android Auto non è disponibile</strong>, perché non è stata autorizzata: chi usa Android può pianificare il viaggio sul telefono prima di partire.</p></details>
+<details><summary>Per quali auto è pensata DMi Copilot?</summary><p>Per le BYD ibride plug-in con tecnologia DM-i. L’app aiuta a pianificare target SOC e strategia EV, HEV e SAVE; non è un prodotto BYD e non sostituisce le indicazioni del veicolo.</p></details>
+<details><summary>ToyTell è disponibile anche su Android?</summary><p>Sì. ToyTell è disponibile su App Store per iPhone e su <a href="https://play.google.com/store/apps/details?id=com.robertomaricchiolo.toytell">Google Play</a> per Android.</p></details>
+<details><summary>DriveEV e StudioCal Android sono già scaricabili?</summary><p>DriveEV è in fase di test. StudioCal è disponibile su App Store, mentre la versione Android è ancora in fase di test su Play Console.</p></details>
+<details><summary>Le app RM Labs sono in italiano?</summary><p>Sì, le app RM Labs sono progettate in italiano, con testi e assistenza pensati per gli utenti italiani.</p></details>
+<details><summary>Come chiedo assistenza per un’app?</summary><p>Usa la <a href="/supporto/">pagina di supporto</a> oppure scrivi a <a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a> indicando il nome dell’app, il modello del telefono e una descrizione del problema.</p></details>
+</div></section>
+<section id="contatti"><div class="rm-wrap"><div class="rm-contact">
+<p class="rm-eyebrow">Contatti</p><h2 style="font-family:Syne,sans-serif;font-size:2.2rem;margin:8px 0">Hai un problema vero da risolvere con un’app?</h2>
+<p style="line-height:1.65;color:#3d4b59;max-width:760px">Scrivi a Roberto Maricchiolo per assistenza sulle app RM Labs, proposte di collaborazione o sviluppo di un’applicazione su misura per la tua attività.</p>
+<div class="rm-actions"><a class="rm-btn" href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a><a class="rm-btn alt" href="/supporto/">Pagina di supporto</a></div>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+<div><strong>RMLABS Developer</strong><p>App italiane per problemi veri, di Roberto Maricchiolo.</p><p><a href="mailto:rmlabs.dev@gmail.com">rmlabs.dev@gmail.com</a></p></div>
+<nav aria-label="App RM Labs"><a href="/dmicopilot/">DMi Copilot</a><a href="/driveev/">DriveEV</a><a href="/cooklity/">Cooklity</a><a href="/toytell/">ToyTell</a><a href="/scadmed/">ScadMed</a><a href="/studiocal/">StudioCal</a></nav>
+<nav aria-label="Collegamenti utili"><a href="/sviluppo-app/">Sviluppo app</a><a href="/supporto/">Supporto</a><a href="#faq">FAQ</a><a href="#contatti">Contatti</a></nav>
+</div></footer>
 </body>
 </html>
