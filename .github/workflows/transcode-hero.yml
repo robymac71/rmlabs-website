@@ -13,19 +13,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Audit homepage images and icons
+      - name: Transcode hero video and normalize homepage images
         run: |
-          for f in assets/logo-mark.png assets/rmlabs/hero-apps.jpg assets/rmlabs/hero-ecosistema-poster.jpg assets/apps/dmicopilot-icon.jpg assets/apps/driveev-icon.jpg assets/apps/cooklity-icon.jpg assets/apps/toytell-icon.jpg assets/apps/scadmed-icon.jpg assets/apps/studiocal-icon.jpg assets/screenshots/piano-nov2026.png assets/driveev/feature-percorso-new.jpg assets/cooklity/hero.jpg assets/toytell/hero-new.jpg assets/scadmed/hero.jpg assets/studiocal/feat-overview.jpg assets/rmlabs/hero-ecosistema.mp4; do echo "== $f"; ls -lh "$f" || echo MISSING; file "$f" || true; ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 "$f" || true; done
-      - name: Inspect and transcode hero video
-        run: |
+          set -e
           ffprobe -hide_banner assets/rmlabs/hero-ecosistema.mp4
           ffmpeg -y -i assets/rmlabs/hero-ecosistema.mp4 -map 0:v:0 -map "0:a?" -vf "scale='min(1280,iw)':-2" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 23 -preset medium -c:a aac -b:a 128k -movflags +faststart assets/rmlabs/hero-ecosistema-h264.mp4
-          ffprobe -hide_banner assets/rmlabs/hero-ecosistema-h264.mp4
-          ls -lh assets/rmlabs/
-      - name: Commit transcoded video
+          mkdir -p assets/optimized/apps
+          ffmpeg -y -ss 1 -i assets/rmlabs/hero-ecosistema-h264.mp4 -frames:v 1 -q:v 3 assets/optimized/hero-ecosistema-poster.jpg
+          for n in dmicopilot driveev cooklity toytell scadmed studiocal; do ffmpeg -y -i "assets/apps/$n-icon.jpg" -vf "scale=256:256:force_original_aspect_ratio=increase,crop=256:256,format=yuvj420p" -frames:v 1 -q:v 3 "assets/optimized/apps/$n-icon.jpg"; done
+          ffmpeg -y -i assets/driveev/feature-percorso-new.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/driveev-card.jpg
+          ffmpeg -y -i assets/cooklity/hero.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/cooklity-card.jpg
+          ffmpeg -y -i assets/toytell/hero-new.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/toytell-card.jpg
+          ffmpeg -y -i assets/scadmed/hero.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/scadmed-card.jpg
+          ffmpeg -y -i assets/studiocal/feat-overview.jpg -vf "scale=900:-2,format=yuvj420p" -frames:v 1 -q:v 3 assets/optimized/studiocal-card.jpg
+          for f in assets/optimized/*.jpg assets/optimized/apps/*.jpg assets/rmlabs/hero-ecosistema-h264.mp4; do echo "== $f"; ls -lh "$f"; file "$f"; done
+      - name: Commit optimized media
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/rmlabs/hero-ecosistema-h264.mp4
-          git commit -m "Add H.264 version of hero ecosistema video for browser compatibility"
+          git add assets/optimized assets/rmlabs/hero-ecosistema-h264.mp4
+          git diff --cached --quiet || git commit -m "Add optimized homepage images and H.264 hero video"
           git push
