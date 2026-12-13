@@ -11,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Audit homepage images and icons
+        run: |
+          for f in assets/logo-mark.png assets/rmlabs/hero-apps.jpg assets/rmlabs/hero-ecosistema-poster.jpg assets/apps/dmicopilot-icon.jpg assets/apps/driveev-icon.jpg assets/apps/cooklity-icon.jpg assets/apps/toytell-icon.jpg assets/apps/scadmed-icon.jpg assets/apps/studiocal-icon.jpg assets/screenshots/piano-nov2026.png assets/driveev/feature-percorso-new.jpg assets/cooklity/hero.jpg assets/toytell/hero-new.jpg assets/scadmed/hero.jpg assets/studiocal/feat-overview.jpg assets/rmlabs/hero-ecosistema.mp4; do echo "== $f"; ls -lh "$f" || echo MISSING; file "$f" || true; ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 "$f" || true; done
       - name: Inspect and transcode hero video
         run: |
           ffprobe -hide_banner assets/rmlabs/hero-ecosistema.mp4
