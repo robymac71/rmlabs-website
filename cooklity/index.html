@@ -8,14 +8,14 @@
   <link rel="canonical" href="https://rmlabs.dev/cooklity/">
   <meta property="og:title" content="Cooklity · Il tuo assistente in cucina">
   <meta property="og:description" content="Frigo vuoto, cena improvvisata, ricetta da raddoppiare: Cooklity ti aiuta a inventare, convertire e cucinare — con voce, timer e le mani libere.">
-  <meta property="og:image" content="https://rmlabs.dev/assets/cooklity/hero.jpg?v=20261205e">
+  <meta property="og:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:url" content="https://rmlabs.dev/cooklity/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cooklity · Il tuo assistente in cucina">
   <meta name="twitter:description" content="Chef IA, porzioni su misura, import da web e foto, modalità cucina a voce. Pensata per chi cucina in italiano, sul serio.">
-  <meta name="twitter:image" content="https://rmlabs.dev/assets/cooklity/hero.jpg?v=20261205e">
+  <meta name="twitter:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios">
   <link rel="icon" href="/assets/apps/cooklity-icon.jpg?v=20261214" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
         "@type": "SoftwareApplication",
         "name": "Cooklity",
         "url": "https://rmlabs.dev/cooklity/",
-        "image": "https://rmlabs.dev/assets/cooklity/hero.jpg?v=20261205e",
+        "image": "https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "iOS, Android",
         "downloadUrl": [
@@ -51,6 +51,11 @@
     ]
   }
   </script>
+<style id="cooklity-video-fix-style">
+.cooklity-video-wrap{position:relative;display:block;overflow:hidden;border-radius:inherit;background:#1a120b}
+.cooklity-video-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
+.cooklity-video-wrap.is-playing .cooklity-video-fallback{opacity:0}
+</style>
 </head>
 <body class="theme-cooklity">
   <header class="site-header">
@@ -107,16 +112,16 @@
           <div class="hero-card hero-card--video">
             <video
               id="cooklity-promo-video"
-              class="hero-video"
-              poster="/assets/cooklity/hero.jpg?v=20261205e"
+              class="hero-video cooklity-video"
+              poster="/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios"
               autoplay
               loop
               playsinline
               muted
-              preload="auto"
+              preload="metadata"
               aria-label="Anteprima Cooklity su iPhone"
-            >
-              <source src="/assets/cooklity/promo-iphone.mp4?v=20261205" type="video/mp4">
+             webkit-playsinline>
+              <source src="/assets/cooklity/promo-iphone.mp4?v=20261214ios" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-promo-video" aria-pressed="false">
               Attiva audio
@@ -200,7 +205,7 @@
           <figure class="feature-split-media feature-split-media--video" style="padding:14px;box-sizing:border-box">
             <video
               id="cooklity-converti-video"
-              class="feature-split-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
+              class="feature-split-video cooklity-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
               poster="/assets/cooklity/cooklity-infografica-converti-intera.jpg?v=20261214a"
               autoplay
               loop
@@ -208,8 +213,8 @@
               muted
               preload="metadata"
               aria-label="Cooklity — lettura ingredienti e conversione dosi"
-            >
-              <source src="/assets/cooklity/leggi-ingredienti.mp4?v=20261212a" type="video/mp4">
+             webkit-playsinline>
+              <source src="/assets/cooklity/leggi-ingredienti.mp4?v=20261214ios" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-converti-video" aria-pressed="false">
               Attiva audio
@@ -274,7 +279,7 @@
           <figure class="feature-split-media feature-split-media--video" style="padding:14px;box-sizing:border-box">
             <video
               id="cooklity-import-video"
-              class="feature-split-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
+              class="feature-split-video cooklity-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
               poster="/assets/cooklity/cooklity-infografica-importa-intera.jpg?v=20261214a"
               autoplay
               loop
@@ -282,8 +287,8 @@
               muted
               preload="metadata"
               aria-label="Cooklity — importazione e adattamento di una ricetta"
-            >
-              <source src="/assets/cooklity/import-ricette.mp4?v=20261209b" type="video/mp4">
+             webkit-playsinline>
+              <source src="/assets/cooklity/import-ricette.mp4?v=20261214ios" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-import-video" aria-pressed="false">
               Attiva audio
@@ -309,7 +314,7 @@
           <figure class="feature-split-media feature-split-media--video" style="padding:14px;box-sizing:border-box">
             <video
               id="cooklity-chef-ia-video"
-              class="feature-split-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
+              class="feature-split-video cooklity-video" style="width:100%;height:auto;max-height:560px;object-fit:contain"
               poster="/assets/cooklity/cooklity-infografica-chefia-intera.jpg?v=20261214a"
               autoplay
               loop
@@ -317,8 +322,8 @@
               muted
               preload="metadata"
               aria-label="Cooklity Chef IA — scansione del frigo con lo smartphone"
-            >
-              <source src="/assets/cooklity/chef-ia-frigo.mp4?v=20261209a" type="video/mp4">
+             webkit-playsinline>
+              <source src="/assets/cooklity/chef-ia-frigo.mp4?v=20261214ios" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-chef-ia-video" aria-pressed="false">
               Attiva audio
@@ -486,5 +491,62 @@
     data-label="Prova Cooklity gratis — dal frigo alla tavola"></div>
 
   <script src="/js/main.js?v=20261205e" defer></script>
+<script id="cooklity-video-fix">
+(function(){
+  function init(){
+    document.querySelectorAll('video.cooklity-video').forEach(function(video){
+      if(video.dataset.cooklityFix)return;
+      video.dataset.cooklityFix='1';
+      video.muted=true;video.defaultMuted=true;video.playsInline=true;
+      video.setAttribute('playsinline','');
+      video.setAttribute('webkit-playsinline','');
+      video.preload='metadata';
+      var wrap=document.createElement('div');
+      wrap.className='cooklity-video-wrap';
+      video.parentNode.insertBefore(wrap,video);
+      wrap.appendChild(video);
+      var poster=video.getAttribute('poster');
+      if(poster){
+        var img=document.createElement('img');
+        img.className='cooklity-video-fallback';
+        img.src=poster;img.alt='';img.decoding='async';
+        img.setAttribute('aria-hidden','true');
+        wrap.appendChild(img);
+      }
+      function playing(){wrap.classList.add('is-playing');}
+      function fallback(){wrap.classList.remove('is-playing');}
+      video.addEventListener('playing',playing);
+      video.addEventListener('timeupdate',function(){
+        if(video.currentTime>0&&!video.paused)playing();
+      });
+      ['error','stalled','emptied'].forEach(function(ev){
+        video.addEventListener(ev,fallback);
+      });
+      var source=video.querySelector('source');
+      if(source)source.addEventListener('error',fallback);
+      function tryPlay(){
+        var p=video.play();
+        if(p&&p.catch)p.catch(function(){if(video.paused)fallback();});
+      }
+      if(!video.paused&&video.readyState>=3)playing();
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting)tryPlay();
+            else if(!video.paused&&video.muted)video.pause();
+          });
+        },{rootMargin:'200px 0px',threshold:0.15});
+        io.observe(video);
+      }else{tryPlay();}
+      setTimeout(function(){
+        if(video.paused||video.readyState<3)fallback();
+      },4000);
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',init);
+  }else{init();}
+})();
+</script>
 </body>
 </html>
