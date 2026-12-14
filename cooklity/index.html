@@ -8,14 +8,14 @@
   <link rel="canonical" href="https://rmlabs.dev/cooklity/">
   <meta property="og:title" content="Cooklity · Il tuo assistente in cucina">
   <meta property="og:description" content="Frigo vuoto, cena improvvisata, ricetta da raddoppiare: Cooklity ti aiuta a inventare, convertire e cucinare — con voce, timer e le mani libere.">
-  <meta property="og:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios">
+  <meta property="og:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:url" content="https://rmlabs.dev/cooklity/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cooklity · Il tuo assistente in cucina">
   <meta name="twitter:description" content="Chef IA, porzioni su misura, import da web e foto, modalità cucina a voce. Pensata per chi cucina in italiano, sul serio.">
-  <meta name="twitter:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios">
+  <meta name="twitter:image" content="https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios2">
   <link rel="icon" href="/assets/apps/cooklity-icon.jpg?v=20261214" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
         "@type": "SoftwareApplication",
         "name": "Cooklity",
         "url": "https://rmlabs.dev/cooklity/",
-        "image": "https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios",
+        "image": "https://rmlabs.dev/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios2",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "iOS, Android",
         "downloadUrl": [
@@ -113,7 +113,7 @@
             <video
               id="cooklity-promo-video"
               class="hero-video cooklity-video"
-              poster="/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios"
+              poster="/assets/cooklity/promo-iphone-poster.jpg?v=20261214ios2"
               autoplay
               loop
               playsinline
@@ -121,7 +121,7 @@
               preload="metadata"
               aria-label="Anteprima Cooklity su iPhone"
              webkit-playsinline>
-              <source src="/assets/cooklity/promo-iphone.mp4?v=20261214ios" type="video/mp4">
+              <source src="/assets/cooklity/promo-iphone.mp4?v=20261214ios2" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-promo-video" aria-pressed="false">
               Attiva audio
@@ -214,7 +214,7 @@
               preload="metadata"
               aria-label="Cooklity — lettura ingredienti e conversione dosi"
              webkit-playsinline>
-              <source src="/assets/cooklity/leggi-ingredienti.mp4?v=20261214ios" type="video/mp4">
+              <source src="/assets/cooklity/leggi-ingredienti.mp4?v=20261214ios2" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-converti-video" aria-pressed="false">
               Attiva audio
@@ -288,7 +288,7 @@
               preload="metadata"
               aria-label="Cooklity — importazione e adattamento di una ricetta"
              webkit-playsinline>
-              <source src="/assets/cooklity/import-ricette.mp4?v=20261214ios" type="video/mp4">
+              <source src="/assets/cooklity/import-ricette.mp4?v=20261214ios2" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-import-video" aria-pressed="false">
               Attiva audio
@@ -323,7 +323,7 @@
               preload="metadata"
               aria-label="Cooklity Chef IA — scansione del frigo con lo smartphone"
              webkit-playsinline>
-              <source src="/assets/cooklity/chef-ia-frigo.mp4?v=20261214ios" type="video/mp4">
+              <source src="/assets/cooklity/chef-ia-frigo.mp4?v=20261214ios2" type="video/mp4">
             </video>
             <button type="button" class="hero-video-sound" data-sound-for="cooklity-chef-ia-video" aria-pressed="false">
               Attiva audio
@@ -510,6 +510,7 @@
         var img=document.createElement('img');
         img.className='cooklity-video-fallback';
         img.src=poster;img.alt='';img.decoding='async';
+        img.style.objectFit=window.getComputedStyle(video).objectFit||'cover';
         img.setAttribute('aria-hidden','true');
         wrap.appendChild(img);
       }
