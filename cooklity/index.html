@@ -53,6 +53,10 @@
   </script>
 <style id="cooklity-video-fix-style">
 .cooklity-video-wrap{position:relative;display:block;overflow:hidden;border-radius:inherit;background:#1a120b}
+      .feature-split-media--video .cooklity-video-wrap{background:#f7ead9}
+      .cooklity-video-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:blur(28px) saturate(1.2) brightness(.94);transform:scale(1.18)}
+      .feature-split-media--video .cooklity-video-wrap>video{position:relative;z-index:1;background:transparent}
+      .feature-split-media--video .cooklity-video-fallback{z-index:2}
 .cooklity-video-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
 .cooklity-video-wrap.is-playing .cooklity-video-fallback{opacity:0}
 </style>
@@ -507,6 +511,7 @@
       wrap.appendChild(video);
       var poster=video.getAttribute('poster');
       if(poster){
+        if(video.classList.contains('feature-split-video')){var blur=document.createElement('img');blur.className='cooklity-video-blur';blur.src=poster;blur.alt='';blur.decoding='async';blur.setAttribute('aria-hidden','true');wrap.appendChild(blur);}
         var img=document.createElement('img');
         img.className='cooklity-video-fallback';
         img.src=poster;img.alt='';img.decoding='async';
