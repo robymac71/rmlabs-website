@@ -1,0 +1,190 @@
+name: Fix video Cooklity per iPhone
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installa ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Transcodifica H.264 yuv420p faststart, genera poster e aggiorna la pagina
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+
+          videos = [
+              'promo-iphone.mp4',
+              'leggi-ingredienti.mp4',
+              'import-ricette.mp4',
+              'chef-ia-frigo.mp4',
+          ]
+          poster_map = {
+              'hero.jpg': 'promo-iphone-poster.jpg',
+              'feat-01.jpg': 'leggi-ingredienti-poster.jpg',
+              'feat-04.jpg': 'import-ricette-poster.jpg',
+              'feat-05.jpg': 'chef-ia-frigo-poster.jpg',
+          }
+          version = '20261214ios'
+
+          def probe(path):
+              out = subprocess.check_output([
+                  'ffprobe', '-v', 'error', '-show_streams', '-show_format',
+                  '-of', 'json', str(path)], text=True)
+              return json.loads(out)
+
+          def describe(label, path, info):
+              v = next(s for s in info['streams'] if s['codec_type'] == 'video')
+              a = next((s for s in info['streams'] if s['codec_type'] == 'audio'), None)
+              print(label, path.name,
+                    'video=', v.get('codec_name'), v.get('profile'), v.get('pix_fmt'),
+                    str(v.get('width')) + 'x' + str(v.get('height')),
+                    'audio=', (a or {}).get('codec_name'),
+                    'durata=', info['format'].get('duration'),
+                    'size=', info['format'].get('size'), flush=True)
+              return v
+
+          for name in videos:
+              src = Path('assets/cooklity') / name
+              before = probe(src)
+              describe('PRIMA', src, before)
+              duration = float(before['format'].get('duration') or 4)
+              tmp = src.with_suffix('.tmp.mp4')
+              subprocess.run([
+                  'ffmpeg', '-y', '-i', str(src),
+                  '-map', '0:v:0', '-map', '0:a?',
+                  '-vf', "scale=w='min(1080,iw)':h='min(1920,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30",
+                  '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1',
+                  '-pix_fmt', 'yuv420p', '-crf', '23', '-preset', 'medium',
+                  '-movflags', '+faststart',
+                  '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2',
+                  str(tmp)], check=True)
+              tmp.replace(src)
+              poster = src.with_name(src.stem + '-poster.jpg')
+              ss = max(0.5, min(duration * 0.25, duration - 0.3 if duration > 1 else 0.5))
+              subprocess.run([
+                  'ffmpeg', '-y', '-ss', str(ss), '-i', str(src),
+                  '-frames:v', '1',
+                  '-vf', "scale=w='min(900,iw)':h='min(1600,ih)':force_original_aspect_ratio=decrease",
+                  '-q:v', '3', str(poster)], check=True)
+              after = probe(src)
+              v = describe('DOPO', src, after)
+              assert v['codec_name'] == 'h264' and v['pix_fmt'] == 'yuv420p', v
+              data = src.read_bytes()
+              assert 0 <= data.find(b'moov') < data.find(b'mdat'), 'moov non in testa (faststart)'
+              assert poster.exists() and poster.stat().st_size > 5000, poster
+              print('OK faststart+poster', poster, poster.stat().st_size, flush=True)
+
+          page = Path('cooklity/index.html')
+          text = page.read_text(encoding='utf-8')
+          for old, new in poster_map.items():
+              text = re.sub(r'/assets/cooklity/' + re.escape(old) + r"(\?v=[^\"']*)?",
+                            '/assets/cooklity/' + new + '?v=' + version, text)
+          text = re.sub(r'(/assets/cooklity/[\w-]+\.mp4)(\?v=[^\"\']*)?',
+                        r'\1?v=' + version, text)
+
+          def fix_video(match):
+              tag = match.group(0)
+              if 'cooklity-video' not in tag:
+                  if 'class="' in tag:
+                      tag = re.sub(r'class="([^"]*)"', r'class="\1 cooklity-video"', tag, count=1)
+                  else:
+                      tag = tag.replace('<video', '<video class="cooklity-video"', 1)
+              if 'preload=' in tag:
+                  tag = re.sub(r'preload="[^"]*"', 'preload="metadata"', tag)
+              else:
+                  tag = tag.rstrip()[:-1] + ' preload="metadata">'
+              for attr in ('autoplay', 'muted', 'loop', 'playsinline', 'webkit-playsinline'):
+                  if not re.search(r'\b' + attr + r'\b', tag):
+                      tag = tag.rstrip()[:-1] + ' ' + attr + '>'
+              return tag
+
+          text, count = re.subn(r'<video\b[^>]*>', fix_video, text)
+          assert count == 4, count
+          text = re.sub(r'<style id="cooklity-video-fix-style">.*?</style>\s*', '', text, flags=re.S)
+          text = re.sub(r'<script id="cooklity-video-fix">.*?</script>\s*', '', text, flags=re.S)
+          css = '''<style id="cooklity-video-fix-style">
+          .cooklity-video-wrap{position:relative;display:block;overflow:hidden;border-radius:inherit;background:#1a120b}
+          .cooklity-video-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
+          .cooklity-video-wrap.is-playing .cooklity-video-fallback{opacity:0}
+          </style>'''
+          js = '''<script id="cooklity-video-fix">
+          (function(){
+            function init(){
+              document.querySelectorAll('video.cooklity-video').forEach(function(video){
+                if(video.dataset.cooklityFix)return;
+                video.dataset.cooklityFix='1';
+                video.muted=true;video.defaultMuted=true;video.playsInline=true;
+                video.setAttribute('playsinline','');
+                video.setAttribute('webkit-playsinline','');
+                video.preload='metadata';
+                var wrap=document.createElement('div');
+                wrap.className='cooklity-video-wrap';
+                video.parentNode.insertBefore(wrap,video);
+                wrap.appendChild(video);
+                var poster=video.getAttribute('poster');
+                if(poster){
+                  var img=document.createElement('img');
+                  img.className='cooklity-video-fallback';
+                  img.src=poster;img.alt='';img.decoding='async';
+                  img.setAttribute('aria-hidden','true');
+                  wrap.appendChild(img);
+                }
+                function playing(){wrap.classList.add('is-playing');}
+                function fallback(){wrap.classList.remove('is-playing');}
+                video.addEventListener('playing',playing);
+                video.addEventListener('timeupdate',function(){
+                  if(video.currentTime>0&&!video.paused)playing();
+                });
+                ['error','stalled','emptied'].forEach(function(ev){
+                  video.addEventListener(ev,fallback);
+                });
+                var source=video.querySelector('source');
+                if(source)source.addEventListener('error',fallback);
+                function tryPlay(){
+                  var p=video.play();
+                  if(p&&p.catch)p.catch(function(){if(video.paused)fallback();});
+                }
+                if(!video.paused&&video.readyState>=3)playing();
+                if('IntersectionObserver' in window){
+                  var io=new IntersectionObserver(function(entries){
+                    entries.forEach(function(entry){
+                      if(entry.isIntersecting)tryPlay();
+                      else if(!video.paused&&video.muted)video.pause();
+                    });
+                  },{rootMargin:'200px 0px',threshold:0.15});
+                  io.observe(video);
+                }else{tryPlay();}
+                setTimeout(function(){
+                  if(video.paused||video.readyState<3)fallback();
+                },4000);
+              });
+            }
+            if(document.readyState==='loading'){
+              document.addEventListener('DOMContentLoaded',init);
+            }else{init();}
+          })();
+          </script>'''
+          assert '</head>' in text and '</body>' in text
+          text = text.replace('</head>', css + '\n</head>', 1)
+          text = text.replace('</body>', js + '\n</body>', 1)
+          assert text.count('cooklity-video') >= 4
+          assert text.count(version) >= 8, text.count(version)
+          page.write_text(text, encoding='utf-8')
+          print('Pagina Cooklity aggiornata: attributi, poster, fallback, cache-bust', version)
+          PY
+      - name: Commit e push della correzione
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cooklity cooklity/index.html
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "Nessuna modifica da committare"; exit 0; fi
+          git commit -m "Fix video Cooklity per iPhone: H.264 yuv420p faststart, poster e fallback"
+          git push
