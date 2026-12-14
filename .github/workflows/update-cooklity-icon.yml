@@ -30,9 +30,6 @@ jobs:
                   total += s.count('cooklity-icon.jpg')
                   p.write_text(n, encoding='utf-8')
                   print('aggiornato', p)
-          w = pathlib.Path('.github/workflows/transcode-hero.yml')
-          s = w.read_text(encoding='utf-8')
-          w.write_text(s.replace('cooklity-icon.jpg?v=20261213', 'cooklity-icon.jpg?v=20261214'), encoding='utf-8')
           print('riferimenti html:', total)
           assert total >= 5, total
           PY
@@ -40,7 +37,6 @@ jobs:
           ls -l assets/apps/cooklity-icon.jpg assets/optimized/apps/cooklity-icon.jpg assets/apps/cooklity-icon-source.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -q .github/workflows/update-cooklity-icon.yml
           git add -A
           git status --short
           git commit -m "Usa icona Cooklity definitiva su home e pagina Cooklity"
