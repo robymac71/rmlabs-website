@@ -123,6 +123,157 @@
       </div>
     </section>
 
+
+<style>
+.toytell-reels{padding-top:2.5rem}
+.toytell-reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.toytell-reel-grid figure{margin:0;min-width:0}
+.toytell-reel{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer}
+.toytell-reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#111}
+.toytell-reel-hint{position:absolute;right:.6rem;bottom:.6rem;padding:.35rem .6rem;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;font-weight:600}
+.toytell-reel-grid figcaption{margin-top:.55rem;text-align:center;font-weight:600}
+.toytell-player{position:fixed;inset:0;z-index:9999;background:#000}
+.toytell-player[hidden]{display:none}
+.toytell-player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.toytell-player-close{position:absolute;top:1rem;right:1rem;z-index:1;padding:.6rem 1rem;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:760px){.toytell-reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}}
+</style>
+<section class="section toytell-reels" id="toytell-in-azione">
+  <div class="container">
+    <div class="section-header">
+      <h2>ToyTell in azione</h2>
+      <p>Tocca un video per guardarlo a tutto schermo con l’audio.</p>
+    </div>
+    <div class="toytell-reel-grid">
+      <figure>
+        <button type="button" class="toytell-reel" data-toytell-open aria-label="Guarda Libro magico a tutto schermo con audio">
+          <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/toytell/toytell-spot-1-poster.jpg" src="/assets/toytell/originale-1-libro-magico.mp4"></video>
+          <span class="toytell-reel-hint">▶ Audio</span>
+        </button>
+        <figcaption>Libro magico</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="toytell-reel" data-toytell-open aria-label="Guarda Bambino cavaliere a tutto schermo con audio">
+          <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/toytell/toytell-spot-2-poster.jpg" src="/assets/toytell/originale-2-bambino-cavaliere.mp4"></video>
+          <span class="toytell-reel-hint">▶ Audio</span>
+        </button>
+        <figcaption>Bambino cavaliere</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="toytell-reel" data-toytell-open aria-label="Guarda Idea, foto o disegno a tutto schermo con audio">
+          <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/toytell/toytell-spot-3-poster.jpg" src="/assets/toytell/originale-3-idea-foto-disegno.mp4"></video>
+          <span class="toytell-reel-hint">▶ Audio</span>
+        </button>
+        <figcaption>Idea, foto o disegno</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="toytell-reel" data-toytell-open aria-label="Guarda Disegno del drago a tutto schermo con audio">
+          <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/toytell/toytell-spot-4-poster.jpg" src="/assets/toytell/originale-4-disegno-drago.mp4"></video>
+          <span class="toytell-reel-hint">▶ Audio</span>
+        </button>
+        <figcaption>Disegno del drago</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="toytell-player" id="toytell-player" hidden role="dialog" aria-modal="true" aria-label="Video ToyTell a tutto schermo">
+    <button type="button" class="toytell-player-close" id="toytell-player-close">✕ Chiudi</button>
+    <video id="toytell-player-video" controls playsinline preload="auto"></video>
+  </div>
+  <script>
+  (function () {
+    var section = document.getElementById('toytell-in-azione');
+    var player = document.getElementById('toytell-player');
+    var stage = document.getElementById('toytell-player-video');
+    var closeBtn = document.getElementById('toytell-player-close');
+    var previews = Array.prototype.slice.call(section.querySelectorAll('.toytell-reel video'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var open = false;
+    var wasFullscreen = false;
+    function playPreviews() {
+      if (open || reduced.matches) return;
+      previews.forEach(function (v) {
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    function pausePreviews() {
+      previews.forEach(function (v) { v.pause(); });
+    }
+    if (reduced.matches) {
+      previews.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    }
+    if ('IntersectionObserver' in window && !reduced.matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (open) return;
+          if (entry.isIntersecting) {
+            entry.target.muted = true;
+            var p = entry.target.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: 0.2 });
+      previews.forEach(function (v) { io.observe(v); });
+    }
+    function closePlayer() {
+      if (!open) return;
+      open = false;
+      stage.pause();
+      stage.removeAttribute('src');
+      stage.removeAttribute('poster');
+      stage.load();
+      player.hidden = true;
+      document.body.style.overflow = '';
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+      wasFullscreen = false;
+      section.scrollIntoView({ block: 'start' });
+      playPreviews();
+    }
+    section.querySelectorAll('[data-toytell-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var preview = btn.querySelector('video');
+        if (!preview) return;
+        open = true;
+        pausePreviews();
+        stage.src = preview.currentSrc || preview.src;
+        stage.poster = preview.poster;
+        stage.muted = false;
+        stage.volume = 1;
+        player.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (player.requestFullscreen) {
+          player.requestFullscreen().then(function () { wasFullscreen = true; }).catch(function () {});
+        }
+        var p = stage.play();
+        if (p && p.catch) p.catch(function () {});
+        closeBtn.focus();
+      });
+    });
+    closeBtn.addEventListener('click', closePlayer);
+    stage.addEventListener('ended', closePlayer);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePlayer();
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (document.fullscreenElement) {
+        wasFullscreen = true;
+      } else if (open && wasFullscreen) {
+        closePlayer();
+      }
+    });
+    if (reduced.addEventListener) {
+      reduced.addEventListener('change', function () {
+        if (reduced.matches) { pausePreviews(); } else { playPreviews(); }
+      });
+    }
+  })();
+  </script>
+</section>
     <section class="section section-muted" id="perche">
       <div class="container">
         <div class="section-header">
