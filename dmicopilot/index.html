@@ -156,7 +156,153 @@
       </div>
     </section>
 
-    <section class="section section-muted" id="perche">
+    <section class="dmi-reel dmi-reel-top" aria-labelledby="dmi-reel-title">
+  <style>
+    .dmi-reel{background:#04101f;color:#fff;border-radius:28px;padding:clamp(26px,4.5vw,52px);margin:clamp(26px,4vw,48px) auto;max-width:1180px;box-sizing:border-box}
+    .dmi-reel *{box-sizing:border-box}
+    .dmi-reel h2{margin:0 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+    .dmi-reel-intro{margin:0 0 clamp(22px,3.5vw,36px);color:#c9d8e8;font-size:clamp(1rem,1.8vw,1.18rem);line-height:1.45}
+    .dmi-reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
+    .dmi-reel figure{margin:0;min-width:0}
+    .dmi-reel-card{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+    .dmi-reel-card:focus-visible{outline:3px solid #20d6b5;outline-offset:5px;border-radius:28px}
+    .dmi-reel-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#04101f;border:2px solid #20d6b5;border-radius:26px;pointer-events:none}
+    .dmi-reel-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(4,16,31,.86);border:3px solid #fff;box-shadow:0 10px 32px rgba(0,0,0,.35)}
+    .dmi-reel-play::after{content:"";position:absolute;left:30px;top:22px;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+    .dmi-reel figcaption{margin-top:16px;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750;line-height:1.25}
+    .dmi-reel-player{position:fixed;inset:0;z-index:9999;display:none;background:#000;color:#fff}
+    .dmi-reel-player.open{display:block}
+    .dmi-reel-player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+    .dmi-reel-close{position:absolute;top:18px;right:18px;z-index:2;border:0;border-radius:999px;padding:12px 18px;background:#fff;color:#04101f;font:inherit;font-weight:800;cursor:pointer}
+    .dmi-reel-close:focus-visible{outline:3px solid #20d6b5;outline-offset:3px}
+    @media (max-width:760px){
+      .dmi-reel{border-radius:22px;padding:24px 16px;margin:24px auto}
+      .dmi-reel h2{font-size:2rem}
+      .dmi-reel-intro{margin-bottom:20px}
+      .dmi-reel-grid{gap:10px}
+      .dmi-reel-card video{border-radius:16px}
+      .dmi-reel-play{width:44px;height:44px;border-width:2px}
+      .dmi-reel-play::after{left:17px;top:12px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+      .dmi-reel figcaption{margin-top:10px;font-size:.82rem;line-height:1.25;overflow-wrap:break-word}
+    }
+  </style>
+  <h2 id="dmi-reel-title">DMi Copilot in azione</h2>
+  <p class="dmi-reel-intro">Tocca un video: parte con audio a tutto schermo.</p>
+  <div class="dmi-reel-grid">
+    <figure>
+      <button class="dmi-reel-card" type="button" data-src="/assets/dmicopilot/dmi-reel-1-percorso-consigliato.mp4" data-poster="/assets/dmicopilot/dmi-reel-1-poster.jpg" data-title="Percorso consigliato" aria-label="Guarda il video DMi Copilot: Percorso consigliato, con audio a tutto schermo">
+        <video preload="metadata" playsinline muted poster="/assets/dmicopilot/dmi-reel-1-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+        <span class="dmi-reel-play" aria-hidden="true"></span>
+      </button>
+      <figcaption>1 · Percorso consigliato</figcaption>
+    </figure>
+    <figure>
+      <button class="dmi-reel-card" type="button" data-src="/assets/dmicopilot/dmi-reel-2-ricarica-colonnine.mp4" data-poster="/assets/dmicopilot/dmi-reel-2-poster.jpg" data-title="Ricarica e colonnine" aria-label="Guarda il video DMi Copilot: Ricarica e colonnine, con audio a tutto schermo">
+        <video preload="metadata" playsinline muted poster="/assets/dmicopilot/dmi-reel-2-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+        <span class="dmi-reel-play" aria-hidden="true"></span>
+      </button>
+      <figcaption>2 · Ricarica e colonnine</figcaption>
+    </figure>
+    <figure>
+      <button class="dmi-reel-card" type="button" data-src="/assets/dmicopilot/dmi-reel-3-garage-byd-dm-i.mp4" data-poster="/assets/dmicopilot/dmi-reel-3-poster.jpg" data-title="Garage BYD DM-i" aria-label="Guarda il video DMi Copilot: Garage BYD DM-i, con audio a tutto schermo">
+        <video preload="metadata" playsinline muted poster="/assets/dmicopilot/dmi-reel-3-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+        <span class="dmi-reel-play" aria-hidden="true"></span>
+      </button>
+      <figcaption>3 · Garage BYD DM-i</figcaption>
+    </figure>
+  </div>
+  <div class="dmi-reel-player" role="dialog" aria-modal="true" aria-label="Video DMi Copilot a tutto schermo" hidden>
+    <button class="dmi-reel-close" type="button" aria-label="Chiudi video e torna in alto alla pagina DMi Copilot">Chiudi ✕</button>
+    <video playsinline controls preload="metadata"></video>
+  </div>
+  <script>
+  (function () {
+    var section = document.currentScript.closest('.dmi-reel');
+    if (!section || section.dataset.dmiReelReady === '1') return;
+    section.dataset.dmiReelReady = '1';
+    var player = section.querySelector('.dmi-reel-player');
+    var stage = player.querySelector('video');
+    var closeButton = player.querySelector('.dmi-reel-close');
+    var lastButton = null;
+    var wasFullscreen = false;
+    var closing = false;
+    function returnToTop() {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var top = Math.max(0, section.getBoundingClientRect().top + window.pageYOffset - 16);
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (lastButton) lastButton.focus({ preventScroll: true });
+    }
+    async function closePlayer() {
+      if (closing) return;
+      closing = true;
+      try {
+        stage.pause();
+        try { stage.currentTime = 0; } catch (e) {}
+        if (document.fullscreenElement) {
+          try { await document.exitFullscreen(); } catch (e) {}
+        }
+        player.classList.remove('open');
+        player.hidden = true;
+        stage.removeAttribute('src');
+        stage.removeAttribute('poster');
+        stage.load();
+        document.body.style.overflow = '';
+        returnToTop();
+      } finally {
+        wasFullscreen = false;
+        closing = false;
+      }
+    }
+    async function openPlayer(button) {
+      lastButton = button;
+      stage.pause();
+      stage.src = button.dataset.src;
+      stage.poster = button.dataset.poster || '';
+      stage.muted = false;
+      stage.volume = 1;
+      stage.setAttribute('aria-label', 'DMi Copilot: ' + (button.dataset.title || 'video'));
+      player.hidden = false;
+      player.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      try { await stage.play(); } catch (e) {}
+      if (isAppleMobile && typeof stage.webkitEnterFullscreen === 'function') {
+        try { stage.webkitEnterFullscreen(); return; } catch (e) {}
+      }
+      if (typeof player.requestFullscreen === 'function') {
+        try {
+          await player.requestFullscreen();
+          wasFullscreen = true;
+        } catch (e) {
+          wasFullscreen = false;
+        }
+      }
+      closeButton.focus({ preventScroll: true });
+    }
+    section.querySelectorAll('.dmi-reel-card').forEach(function (button) {
+      button.addEventListener('click', function () { openPlayer(button); });
+    });
+    closeButton.addEventListener('click', closePlayer);
+    stage.addEventListener('ended', closePlayer);
+    stage.addEventListener('webkitendfullscreen', function () {
+      if (player.classList.contains('open')) closePlayer();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && player.classList.contains('open')) closePlayer();
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (document.fullscreenElement === player) {
+        wasFullscreen = true;
+      } else if (wasFullscreen && player.classList.contains('open') && !closing) {
+        closePlayer();
+      }
+    });
+  })();
+  </script>
+</section>
+
+<section class="section section-muted" id="perche">
       <div class="container">
         <div class="section-header">
           <h2>Perché esiste DMi Copilot</h2>
@@ -343,7 +489,6 @@
       </div>
     </section>
 
-    <section class="dmi-reel" aria-labelledby="dmi-reel-title"><style>.dmi-reel{background:#04101f;color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);margin:clamp(32px,6vw,72px) auto;max-width:1180px;box-sizing:border-box}.dmi-reel *{box-sizing:border-box}.dmi-reel h2{margin:0 0 clamp(24px,4vw,40px);font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.03em}.dmi-reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px)}.dmi-reel figure{margin:0;min-width:0}.dmi-reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:2px solid #20d6b5;border-radius:26px}.dmi-reel figcaption{margin-top:16px;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750;line-height:1.25}@media (max-width:760px){.dmi-reel{border-radius:22px;padding:26px 18px}.dmi-reel-grid{grid-template-columns:1fr;gap:30px}.dmi-reel video{border-radius:22px}}</style><h2 id="dmi-reel-title">DMi Copilot in azione</h2><div class="dmi-reel-grid"><figure><video autoplay muted loop playsinline preload="metadata" poster="/assets/dmicopilot/dmi-reel-1-poster.jpg" aria-label="DMi Copilot: percorso consigliato"><source src="/assets/dmicopilot/dmi-reel-1-percorso-consigliato.mp4" type="video/mp4"></video><figcaption>1 · Percorso consigliato</figcaption></figure><figure><video autoplay muted loop playsinline preload="metadata" poster="/assets/dmicopilot/dmi-reel-2-poster.jpg" aria-label="DMi Copilot: ricarica e colonnine"><source src="/assets/dmicopilot/dmi-reel-2-ricarica-colonnine.mp4" type="video/mp4"></video><figcaption>2 · Ricarica e colonnine</figcaption></figure><figure><video autoplay muted loop playsinline preload="metadata" poster="/assets/dmicopilot/dmi-reel-3-poster.jpg" aria-label="DMi Copilot: Garage BYD DM-i"><source src="/assets/dmicopilot/dmi-reel-3-garage-byd-dm-i.mp4" type="video/mp4"></video><figcaption>3 · Garage BYD DM-i</figcaption></figure></div></section>
 
     <section class="section section-muted" id="sostieni">
       <div class="container">
