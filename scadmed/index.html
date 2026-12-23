@@ -75,6 +75,93 @@
     </div>
   </header>
   <main>
+  <style>
+.scadmed-reels{padding-top:2.5rem;scroll-margin-top:84px}
+.scadmed-reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:800px;margin:0 auto}
+.scadmed-reel-grid figure{margin:0;min-width:0}
+.scadmed-reel{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#e8f3ee;cursor:pointer}
+.scadmed-reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background-size:cover;background-position:center}
+.scadmed-reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
+.scadmed-reel.is-playing .scadmed-reel-poster{opacity:0}
+.scadmed-reel-hint{position:absolute;right:.6rem;bottom:.6rem;z-index:2;padding:.35rem .6rem;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;font-weight:600}
+.scadmed-reel-grid figcaption{margin-top:.55rem;text-align:center;font-weight:600}
+.scadmed-player{position:fixed;inset:0;z-index:9999;background:#000}
+.scadmed-player[hidden]{display:none}
+.scadmed-player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.scadmed-player-close{position:absolute;top:1rem;right:1rem;z-index:1;padding:.6rem 1rem;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:760px){.scadmed-reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}}
+</style><section class="section scadmed-reels" id="scadmed-in-azione">
+<div class="container">
+<div class="section-header">
+<h2>ScadMed in azione</h2>
+<p>Tocca un video per guardarlo a tutto schermo con l’audio.</p>
+</div>
+<div class="scadmed-reel-grid">
+<figure>
+<button type="button" class="scadmed-reel" data-scadmed-open aria-label="Guarda Controlla le scadenze a tutto schermo con audio">
+<video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/scadmed/scadmed-spot-1-poster.jpg?v=20261223" style="background-image:url('/assets/scadmed/scadmed-spot-1-poster.jpg?v=20261223')" src="/assets/scadmed/b7d0d7657198c86eadaff073dc177cf0002283f132a5475aabec7c7d3b141a98.mp4?v=20261223"></video>
+<img class="scadmed-reel-poster" src="/assets/scadmed/scadmed-spot-1-poster.jpg?v=20261223" alt="" aria-hidden="true" decoding="async">
+<span class="scadmed-reel-hint">▶ Audio</span>
+</button>
+<figcaption>Controlla le scadenze</figcaption>
+</figure>
+<figure>
+<button type="button" class="scadmed-reel" data-scadmed-open aria-label="Guarda Fotografa la confezione a tutto schermo con audio">
+<video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="/assets/scadmed/scadmed-spot-2-poster.jpg?v=20261223" style="background-image:url('/assets/scadmed/scadmed-spot-2-poster.jpg?v=20261223')" src="/assets/scadmed/13efa4f1328fa0af5ad7596be83d6df9e8a61029cf8fc6a50e19d621ded2cfb2.mp4?v=20261223"></video>
+<img class="scadmed-reel-poster" src="/assets/scadmed/scadmed-spot-2-poster.jpg?v=20261223" alt="" aria-hidden="true" decoding="async">
+<span class="scadmed-reel-hint">▶ Audio</span>
+</button>
+<figcaption>Fotografa la confezione</figcaption>
+</figure>
+</div>
+</div>
+<div class="scadmed-player" id="scadmed-player" hidden role="dialog" aria-modal="true" aria-label="Video ScadMed a tutto schermo">
+<button type="button" class="scadmed-player-close" id="scadmed-player-close">✕ Chiudi</button>
+<video id="scadmed-player-video" controls playsinline preload="auto"></video>
+</div>
+<script>
+(function () {
+var section = document.getElementById('scadmed-in-azione');
+var player = document.getElementById('scadmed-player');
+var stage = document.getElementById('scadmed-player-video');
+var closeBtn = document.getElementById('scadmed-player-close');
+var previews = Array.prototype.slice.call(section.querySelectorAll('.scadmed-reel video'));
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+var open = false;
+var wasFullscreen = false;
+previews.forEach(function (v) {
+var btn = v.closest('.scadmed-reel');
+v.addEventListener('timeupdate', function () { if (v.currentTime > 0.4 && !v.paused) btn.classList.add('is-playing'); });
+});
+function playPreviews() { if (open || reduced.matches) return; previews.forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+function pausePreviews() { previews.forEach(function (v) { v.pause(); }); }
+if (reduced.matches) { previews.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
+if ('IntersectionObserver' in window && !reduced.matches) {
+var io = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (open) return; if (entry.isIntersecting) { entry.target.muted = true; var p = entry.target.play(); if (p && p.catch) p.catch(function () {}); } else { entry.target.pause(); } }); }, { threshold: 0.2 });
+previews.forEach(function (v) { io.observe(v); });
+}
+function closePlayer() {
+if (!open) return;
+open = false; stage.pause(); stage.removeAttribute('src'); stage.removeAttribute('poster'); stage.load(); player.hidden = true; document.body.style.overflow = '';
+if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+wasFullscreen = false; section.scrollIntoView({ block: 'start' }); playPreviews();
+}
+section.querySelectorAll('[data-scadmed-open]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var preview = btn.querySelector('video'); if (!preview) return;
+open = true; pausePreviews(); stage.src = preview.currentSrc || preview.src; stage.poster = preview.poster; stage.muted = false; stage.volume = 1; player.hidden = false; document.body.style.overflow = 'hidden';
+if (player.requestFullscreen) { player.requestFullscreen().then(function () { wasFullscreen = true; }).catch(function () {}); }
+var p = stage.play(); if (p && p.catch) p.catch(function () {}); closeBtn.focus();
+});
+});
+closeBtn.addEventListener('click', closePlayer);
+stage.addEventListener('ended', closePlayer);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePlayer(); });
+document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) { wasFullscreen = true; } else if (open && wasFullscreen) { closePlayer(); } });
+if (reduced.addEventListener) { reduced.addEventListener('change', function () { if (reduced.matches) { pausePreviews(); } else { playPreviews(); } }); }
+})();
+</script>
+</section>
     <section class="hero">
       <div class="container">
         <figure class="dmi-promo-banner">
