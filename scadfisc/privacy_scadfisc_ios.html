@@ -26,9 +26,9 @@
 
     <p>
         <strong>ScadFisc</strong> è un'applicazione per <strong>gestire le scadenze fiscali</strong>:
-        F24, avvisi CBILL/PagoPA, tasse e tributi. Permette di importare documenti PDF o scansionarli
-        con la fotocamera, organizzare le scadenze per sezione, impostare promemoria e tenere traccia
-        dei pagamenti effettuati.
+        F24, avvisi CBILL/PagoPA, tasse e tributi. Permette di importare documenti PDF, scansionarli
+        con la fotocamera oppure incollare il testo di un F24 o di un CBILL / AdER, organizzare le scadenze
+        per sezione, impostare promemoria e tenere traccia dei pagamenti effettuati.
     </p>
     <p>
         ScadFisc è un progetto <strong>indipendente</strong> sviluppato da Roberto Maricchiolo.
@@ -53,12 +53,13 @@
         <li><strong>Scadenze fiscali</strong>: titolo, data di scadenza, importo, sezione (es. IRPEF, IVA, IMU), codice tributo, codice atto, codice CBILL, note e stato di pagamento;</li>
         <li><strong>Documenti PDF</strong>: file F24 e CBILL/PagoPA che importi dall'app File o da altra app; il testo viene estratto localmente per il riconoscimento dei dati fiscali e il file originale non viene trasmesso a server dello sviluppatore;</li>
         <li><strong>Immagini scansionate</strong>: foto o scansioni di documenti acquisite tramite fotocamera; il riconoscimento ottico del testo (OCR) avviene localmente tramite <strong>VisionKit</strong> di Apple; le immagini non vengono trasmesse a server dello sviluppatore;</li>
+        <li><strong>Testo incollato</strong>: testo di un F24 o di un CBILL / AdER che incolli o scrivi nell'app. Toccando <strong>Incolla testo F24</strong> oppure <strong>Incolla testo CBILL / AdER</strong> l'app legge il testo presente negli appunti; puoi modificarlo prima dell'analisi. Se il testo è vuoto, l'analisi non parte. Il riconoscimento avviene sul dispositivo e il testo non viene inviato a server dello sviluppatore. Se non viene trovata alcuna scadenza, non viene salvato nulla;</li>
         <li><strong>Preferenze</strong>: impostazioni di notifica, filtri attivi, tema dell'interfaccia;</li>
         <li><strong>Stato abbonamento</strong>: informazioni sull'acquisto in-app gestite da Apple tramite StoreKit.</li>
     </ul>
     <p>
         <strong>Finalità:</strong> archiviare e visualizzare le scadenze fiscali, estrarre dati da documenti
-        PDF e scansioni, inviare promemoria prima delle scadenze, esportare eventi nel calendario.
+        PDF, scansioni e testo incollato, inviare promemoria prima delle scadenze, esportare eventi nel calendario.
         <strong>Non vendiamo</strong> i dati degli utenti a terzi per pubblicità comportamentale.
     </p>
 
@@ -69,8 +70,8 @@
         che archivino i tuoi dati fiscali.
     </p>
     <p>
-        I PDF importati e le immagini scansionate vengono elaborati <strong>interamente sul dispositivo</strong>:
-        il testo estratto viene usato solo per popolare i campi della scadenza e non viene inviato a server esterni.
+        I PDF importati, le immagini scansionate e il testo incollato vengono elaborati <strong>interamente sul dispositivo</strong>:
+        il testo estratto o incollato viene usato solo per popolare i campi della scadenza e non viene inviato a server esterni.
     </p>
     <p>
         Eventuali backup dipendono dal sistema operativo o da servizi che configuri tu (es. backup
@@ -136,6 +137,7 @@
             <strong>VisionKit</strong> di Apple. Per l'estrazione del testo dai file PDF usa
             <strong>PDFKit</strong> di Apple. Entrambe le librerie elaborano i dati
             <strong>interamente sul dispositivo</strong>, senza connessione a server esterni.
+            Il testo F24 o CBILL / AdER incollato viene analizzato sul dispositivo, senza invio a server esterni.
             L'elaborazione è soggetta alle condizioni di utilizzo di Apple.
         </p>
     </div>

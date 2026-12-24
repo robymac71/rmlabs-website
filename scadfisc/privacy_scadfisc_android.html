@@ -26,9 +26,9 @@
 
     <p>
         <strong>ScadFisc</strong> è un'applicazione per <strong>gestire le scadenze fiscali</strong>:
-        F24, avvisi CBILL/PagoPA, tasse e tributi. Permette di importare documenti PDF o scansionarli
-        con la fotocamera, organizzare le scadenze per sezione, impostare promemoria e tenere traccia
-        dei pagamenti effettuati.
+        F24, avvisi CBILL/PagoPA, tasse e tributi. Permette di importare documenti PDF, scansionarli
+        con la fotocamera oppure incollare il testo di un F24 o di un CBILL / AdER, organizzare le scadenze
+        per sezione, impostare promemoria e tenere traccia dei pagamenti effettuati.
     </p>
     <p>
         ScadFisc è un progetto <strong>indipendente</strong> sviluppato da Roberto Maricchiolo.
@@ -53,12 +53,13 @@
         <li><strong>Scadenze fiscali</strong>: titolo, data di scadenza, importo, sezione, codice tributo, codice atto, codice CBILL, note e stato di pagamento;</li>
         <li><strong>Documenti PDF</strong>: file F24 e CBILL/PagoPA che importi; il testo viene estratto localmente e il file originale non viene trasmesso a server dello sviluppatore;</li>
         <li><strong>Immagini scansionate</strong>: foto o scansioni di documenti acquisite tramite fotocamera; il riconoscimento del testo avviene <strong>sul dispositivo</strong>; le immagini non vengono trasmesse a server dello sviluppatore;</li>
+        <li><strong>Testo incollato</strong>: testo di un F24 o di un CBILL / AdER che incolli o scrivi nel campo <strong>Incolla qui il testo</strong>, dopo aver scelto F24 oppure CBILL / AdER. Se il testo è vuoto, l'analisi non parte. Il riconoscimento avviene sul dispositivo e il testo non viene inviato a server dello sviluppatore. L'app non chiede un permesso Appunti. Se non viene trovata alcuna scadenza, non viene salvato nulla;</li>
         <li><strong>Preferenze</strong>: impostazioni di notifica e filtri;</li>
         <li><strong>Stato abbonamento</strong>: informazioni sull'acquisto in-app gestite da Google Play.</li>
     </ul>
     <p>
         <strong>Finalità:</strong> archiviare e visualizzare le scadenze fiscali, estrarre dati da documenti
-        PDF e scansioni, inviare promemoria prima delle scadenze, esportare eventi nel calendario.
+        PDF, scansioni e testo incollato, inviare promemoria prima delle scadenze, esportare eventi nel calendario.
         <strong>Non vendiamo</strong> i dati degli utenti a terzi per pubblicità comportamentale.
         ScadFisc <strong>non usa intelligenza artificiale cloud</strong>.
     </p>
@@ -69,8 +70,8 @@
         Lo sviluppatore <strong>non gestisce server cloud</strong> che archivino i tuoi dati fiscali.
     </p>
     <p>
-        I PDF importati e le immagini scansionate vengono elaborati <strong>interamente sul dispositivo</strong>.
-        Il testo estratto serve solo a compilare la scadenza e non viene inviato a server esterni.
+        I PDF importati, le immagini scansionate e il testo incollato vengono elaborati <strong>interamente sul dispositivo</strong>.
+        Il testo estratto o incollato serve solo a compilare la scadenza e non viene inviato a server esterni.
     </p>
     <p>
         L'app disattiva il backup automatico di Android e il trasferimento dispositivo-dispositivo: scadenze, soggetti, template, quietanze e preferenze non escono dal telefono tramite Google Backup.
@@ -129,7 +130,8 @@
     <div class="highlight">
         <p>
             Per i PDF l'app estrae il testo sul dispositivo. Per le scansioni usa il riconoscimento del testo sul telefono.
-            Nessun documento viene inviato a un servizio di intelligenza artificiale esterno.
+            Il testo F24 o CBILL / AdER incollato viene analizzato sul telefono.
+            Nessun documento e nessun testo incollato viene inviato a un servizio di intelligenza artificiale esterno.
         </p>
     </div>
 
