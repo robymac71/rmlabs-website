@@ -66,10 +66,6 @@
   .total{font-size:19px;font-weight:800;border-top:1.5px dashed #c3d9bd;margin-top:9px;padding-top:9px}
   .empty{color:#71836d}
   .preview{background:#e9f7e1;border-radius:14px;padding:13px;font-size:14.5px;white-space:pre-wrap;line-height:1.55;word-break:break-word}
-  .qr{text-align:center}
-  .qr img{width:180px;height:180px;image-rendering:pixelated}
-  .qr p{font-size:13.5px;color:#54684f;margin:8px 0 0;line-height:1.5}
-  .qr code{display:inline-block;font-size:13px;line-height:1.4}
   .note{font-size:12.5px;color:#71836d;text-align:center;margin-top:18px;line-height:1.55}
   .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1.5px solid #dfeadb;padding:10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));z-index:10}
   .bar .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0}
@@ -163,14 +159,6 @@
   <div class="panel">
     <label>Messaggio che riceve il negozio su WhatsApp</label>
     <div class="preview" id="preview"></div>
-  </div>
-
-  <h2>QR da inviare ai clienti</h2>
-  <div class="panel qr">
-    <img id="qrImg" src="qr.png" alt="QR per aprire la pagina ordini Nonsolofrutta" width="180" height="180">
-    <p><b>Il negoziante invia questo QR (o il link) ai suoi clienti</b> su WhatsApp, sui social o su un volantino, e lo può mettere anche in vetrina: è <b>uno unico per tutti i clienti</b>.</p>
-    <p>Il cliente lo inquadra da casa, si apre questa pagina, sceglie i prodotti e manda l'ordine su WhatsApp prima di venire a ritirarlo o farselo consegnare. Se è già in negozio o ha già il link, il QR non gli serve. Non è un QR di pagamento.</p>
-    <p><code>https://rmlabs.dev/<wbr>demo/nonsolofrutta/</code></p>
   </div>
 
   <p class="note">Demo preparata da RM Labs. Paghi in negozio, alla consegna<br>oppure con carta come ti conferma il negozio su WhatsApp.<br>Prodotti, prezzi e orari sono di esempio e si personalizzano sul negozio.<br>Le consegne restano del negozio: questa pagina serve solo a scrivere l'ordine.</p>
