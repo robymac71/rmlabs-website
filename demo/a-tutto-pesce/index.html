@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5f84">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo A Tutto Pesce: scegli pesce e piatti pronti, l'ordine arriva già scritto su WhatsApp.">
+<title>A Tutto Pesce — Ordina su WhatsApp</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f7fa;color:#173040}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 148px}
+  header{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 6%,rgba(255,255,255,.35),transparent 36%),linear-gradient(145deg,#134864,#2f7ea8 58%,#7eb6d4);color:#fff;margin:0 -14px;padding:26px 20px 22px;border-radius:0 0 26px 26px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .logo{width:66px;height:66px;flex:0 0 66px;background:#fff;border-radius:20px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .logo svg{width:52px;height:52px}
+  .brand-text{min-width:0}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d7eef8;margin-bottom:3px}
+  header h1{margin:0;font-size:clamp(24px,7vw,30px);line-height:1.05;white-space:nowrap}
+  header p{margin:12px 0 0;font-size:15.5px;line-height:1.45;opacity:.95}
+  .badge{display:inline-block;max-width:100%;background:rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;margin-top:12px;line-height:1.35}
+  .steps{display:flex;gap:8px;margin:16px 0 2px}
+  .step{flex:1;min-width:0;background:#fff;border:1px solid #d5e2ea;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.3;color:#3d5564}
+  .step b{display:block;font-size:17px;color:#2f7ea8;margin-bottom:2px}
+  .step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h2{font-size:19px;margin:24px 0 4px}
+  .hint{margin:0 0 10px;font-size:14px;color:#4d6574;line-height:1.45}
+  .cats{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:8px;margin:8px -14px 0;padding:8px 14px 10px;background:#f3f7fa;box-shadow:0 8px 14px rgba(0,0,0,.08)}
+  .cats button{flex:0 0 auto;border:1.5px solid #c9d8e2;background:#fff;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:600;color:#2c4656;cursor:pointer;min-height:44px}
+  .cats button.on{background:#2f7ea8;color:#fff;border-color:#2f7ea8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;scroll-margin-top:86px}
+  @media(max-width:400px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1.5px solid #d5e2ea;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:5px;min-width:0;transition:border-color .15s,box-shadow .15s}
+  .card.in{border-color:#2f7ea8;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+  .card .emoji{font-size:32px;line-height:1}
+  .card .name{font-weight:700;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+  .card .price{font-size:14px;color:#2f7ea8;font-weight:700}
+  .card .price span{color:#6d8290;font-weight:500}
+  .card .sub{font-size:13px;color:#4d6574;min-height:17px}
+  .card .sub b{color:#173040}
+  .qty{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+  .qty button{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:2px solid #2f7ea8;background:#fff;color:#2f7ea8;font-size:26px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+  .qty button.plus{background:#2f7ea8;color:#fff}
+  .qty button:active{transform:scale(.93)}
+  .qty button:disabled{opacity:.3}
+  .qty .val{text-align:center;min-width:0;flex:1}
+  .qty .val b{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
+  .qty .val small{font-size:11.5px;color:#6d8290}
+  .panel{background:#fff;border:1.5px solid #d5e2ea;border-radius:18px;padding:16px;margin-top:10px}
+  label{font-size:13.5px;font-weight:700;color:#3d5564;display:block;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:13px;border:1.5px solid #c9d8e2;border-radius:12px;font-size:16px;background:#fbfdfe;color:#173040;font-family:inherit}
+  input.err,textarea.err{border-color:#d32f2f;background:#fff5f5}
+  .field-hint{display:none;margin:6px 0 0;font-size:13px;color:#b71c1c}
+  .field-hint.on{display:block}
+  .seg{display:flex;background:#e4eef4;border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;min-width:0;border:0;background:transparent;padding:12px 6px;border-radius:11px;font-size:14.5px;font-weight:600;color:#3d5564;cursor:pointer;min-height:50px;touch-action:manipulation;line-height:1.2}
+  .seg button.on{background:#fff;color:#173040;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+  .hidden{display:none}
+  .summary{font-size:15px;line-height:1.55}
+  .summary .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:3px 0}
+  .summary .row span:first-child{min-width:0}
+  .summary .row span:last-child{font-weight:600;white-space:nowrap}
+  .total{font-size:19px;font-weight:800;border-top:1.5px dashed #c9d8e2;margin-top:9px;padding-top:9px}
+  .empty{color:#6d8290}
+  .preview{background:#eaf3f8;border-radius:14px;padding:13px;font-size:14.5px;white-space:pre-wrap;line-height:1.55;word-break:break-word}
+  .note{font-size:12.5px;color:#6d8290;text-align:center;margin-top:18px;line-height:1.55}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1.5px solid #d5e2ea;padding:10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));z-index:10}
+  .bar .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0}
+  .bar .tot{flex:0 1 auto;min-width:0}
+  .bar .tot small{display:block;font-size:11.5px;color:#6d8290;white-space:nowrap}
+  .bar .tot b{font-size:20px;white-space:nowrap}
+  .send{flex:1 1 148px;min-width:0;background:#1faa55;color:#fff;border:0;border-radius:15px;padding:10px 8px;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;min-height:56px;display:grid;place-items:center;touch-action:manipulation;line-height:1.15;white-space:normal}
+  .send.off{background:#c5d2da}
+  noscript .warn{display:block;background:#fff3cd;border:1.5px solid #e0b400;border-radius:14px;padding:14px;margin-top:16px;font-size:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Logo A Tutto Pesce">
+          <path d="M12 34c10-12 24-16 36-10 4 2 7 6 8 10-8 8-22 12-34 8-6-2-10-5-10-8Z" fill="#2f7ea8"/>
+          <path d="M44 28c6-2 10 1 12 6-4 1-8 0-12-2Z" fill="#1d5f84"/>
+          <circle cx="22" cy="32" r="2.2" fill="#e8f6ff"/>
+          <path d="M18 46c8 4 20 4 30 0" fill="none" stroke="#c9a15a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">Anzio · Nettuno</div>
+        <h1>A Tutto Pesce</h1>
+      </div>
+    </div>
+    <p>Pesce fresco e piatti di mare.<br>Scegli i prodotti qui sotto: l'ordine arriva al negozio già scritto su WhatsApp.</p>
+    <span class="badge">Demo — prodotti e prezzi di esempio, da personalizzare</span>
+  </header>
+
+  <noscript><span class="warn">Per ordinare apri questa pagina dal <b>link</b> ricevuto su WhatsApp, non dal file allegato: l'anteprima del file blocca i pulsanti.</span></noscript>
+
+  <div class="steps">
+    <div class="step"><b>1</b><span>Scegli</span></div>
+    <div class="step"><b>2</b><span>Ritiro</span></div>
+    <div class="step"><b>3</b><span>Invia</span></div>
+  </div>
+
+  <h2>1. Scegli i prodotti</h2>
+  <p class="hint">Tocca <b>+</b> per aggiungere. Il pesce a peso: ogni tocco aggiunge <b>500 g</b> (mezzo chilo). Un secondo tocco fa <b>1 kg</b>. I piatti pronti sono a porzione, la frittura a confezione. La quantità scelta si legge tra i due pulsanti.</p>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>2. Ritiro o consegna</h2>
+  <div class="panel" id="details">
+    <div class="seg" id="mode">
+      <button type="button" data-mode="Ritiro in negozio" class="on">Ritiro in negozio</button>
+      <button type="button" data-mode="Consegna a domicilio">Consegna a casa</button>
+    </div>
+    <p class="hint" id="modeHint" style="margin:10px 0 0">Ritiri tu in negozio. Le consegne, se le fate, restano del negozio.</p>
+    <label for="name">Il tuo nome *</label>
+    <input id="name" placeholder="Es. Marco Rossi" autocomplete="name">
+    <p class="field-hint" id="nameHint">Scrivi il nome per inviare l'ordine.</p>
+    <label for="phone">Telefono (WhatsApp) *</label>
+    <input id="phone" type="tel" inputmode="tel" placeholder="Es. 333 1234567" autocomplete="tel">
+    <p class="field-hint" id="phoneHint">Scrivi un numero di telefono valido.</p>
+    <label for="email">Email *</label>
+    <input id="email" type="email" inputmode="email" placeholder="Es. marco@email.it" autocomplete="email">
+    <p class="field-hint" id="emailHint">Scrivi un'email valida.</p>
+    <p class="hint" style="margin:10px 0 0">Nome, telefono ed email servono al negozio per riconoscerti e contattarti se c'è un problema con l'ordine o se non riesci a passare a ritirarlo.</p>
+    <label>Come vuoi pagare?</label>
+    <div class="seg" id="pay">
+      <button type="button" data-pay="Pago in negozio / alla consegna" class="on">In negozio / alla consegna</button>
+      <button type="button" data-pay="Vorrei pagare con carta (circuiti tradizionali)">Con carta</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Se scegli la carta, il negozio ti conferma l'ordine su WhatsApp: paghi con carta dei circuiti tradizionali tramite link di pagamento, oppure con POS al ritiro o alla consegna. In questa demo non si inseriscono dati della carta nella pagina.</p>
+    <label for="time">Quando</label>
+    <select id="time">
+      <option>Il prima possibile</option>
+      <option>Oggi alle 12:30</option>
+      <option>Oggi alle 17:00</option>
+      <option>Oggi alle 18:30</option>
+      <option>Domani mattina</option>
+    </select>
+    <div id="addrBox" class="hidden">
+      <label for="addr">Indirizzo di consegna *</label>
+      <input id="addr" placeholder="Via, numero civico, città" autocomplete="street-address">
+      <p class="field-hint" id="addrHint">Per la consegna serve l'indirizzo.</p>
+    </div>
+    <label for="notes">Note per il negozio (facoltativo)</label>
+    <textarea id="notes" rows="2" placeholder="Es. orata pulita, grazie"></textarea>
+  </div>
+
+  <h2 id="riepilogo">3. Controlla e invia</h2>
+  <div class="panel">
+    <div class="summary" id="summary"></div>
+  </div>
+  <div class="panel">
+    <label>Messaggio che riceve il negozio su WhatsApp</label>
+    <div class="preview" id="preview"></div>
+  </div>
+
+  <p class="note">Demo preparata da RM Labs. Paghi in negozio, alla consegna<br>oppure con carta come ti conferma il negozio su WhatsApp.<br>Prodotti, prezzi e orari sono di esempio e si personalizzano sul negozio.<br>Orari di esempio: sede Anzio martedì-domenica, lunedì chiuso. Orari da confermare col negozio.<br>Le consegne restano del negozio: questa pagina serve solo a scrivere l'ordine.</p>
+</div>
+
+<div class="bar">
+  <div class="inner">
+    <div class="tot"><small id="barCount">Nessun prodotto</small><b id="barTotal">0,00 €</b></div>
+    <button class="send off" id="send" type="button">Invia su WhatsApp</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+var SHOP_NAME = "A Tutto Pesce";
+var SHOP_WHATSAPP = "393287632424";
+/* step = quanto aggiunge un tocco su + ; price = prezzo per unità di misura (kg, pezzo, porzione...) */
+var PRODUCTS = [
+  {id:1,  cat:"Pesce", emoji:"🐟", name:"Orata", unit:"kg", unitLabel:"al kg", step:0.5, price:18.00},
+  {id:2,  cat:"Pesce", emoji:"🐟", name:"Spigola", unit:"kg", unitLabel:"al kg", step:0.5, price:22.00},
+  {id:3,  cat:"Pesce", emoji:"🐟", name:"Alici", unit:"kg", unitLabel:"al kg", step:0.5, price:8.50},
+  {id:4,  cat:"Pesce", emoji:"🐟", name:"Merluzzo", unit:"kg", unitLabel:"al kg", step:0.5, price:16.00},
+  {id:5,  cat:"Pesce", emoji:"🦐", name:"Gamberi", unit:"kg", unitLabel:"al kg", step:0.5, price:24.00},
+  {id:6,  cat:"Pesce", emoji:"🦑", name:"Calamari", unit:"kg", unitLabel:"al kg", step:0.5, price:16.50},
+  {id:7,  cat:"Pesce", emoji:"🦪", name:"Cozze", unit:"kg", unitLabel:"al kg", step:0.5, price:4.50},
+  {id:8,  cat:"Pesce", emoji:"🐙", name:"Polpo", unit:"kg", unitLabel:"al kg", step:0.5, price:19.00},
+  {id:9,  cat:"Pronti", emoji:"🍤", name:"Frittura mista", unit:"confezione", unitLabel:"a confezione", step:1, price:12.00},
+  {id:10,  cat:"Pronti", emoji:"🐟", name:"Pesce al forno", unit:"porzione", unitLabel:"a porzione", step:1, price:14.00},
+  {id:11,  cat:"Pronti", emoji:"🍝", name:"Spaghetti alle vongole", unit:"porzione", unitLabel:"a porzione", step:1, price:13.00},
+  {id:12,  cat:"Pronti", emoji:"🥗", name:"Insalata di mare", unit:"porzione", unitLabel:"a porzione", step:1, price:11.00},
+  {id:13,  cat:"Pronti", emoji:"🍲", name:"Zuppa di pesce", unit:"porzione", unitLabel:"a porzione", step:1, price:15.00},
+  {id:14,  cat:"Pronti", emoji:"🍤", name:"Calamari fritti", unit:"porzione", unitLabel:"a porzione", step:1, price:12.50},
+  {id:15,  cat:"Contorni", emoji:"🥔", name:"Patate al forno", unit:"porzione", unitLabel:"a porzione", step:1, price:4.00},
+  {id:16,  cat:"Contorni", emoji:"🥬", name:"Verdure di stagione", unit:"porzione", unitLabel:"a porzione", step:1, price:4.50}
+];
+var PLURALS = {pezzo:"pezzi", porzione:"porzioni", bottiglia:"bottiglie", confezione:"confezioni", vasetto:"vasetti"};
+
+function eur(n){ return n.toFixed(2).replace(".", ",") + " €"; }
+function formatQty(p, q){
+  if(p.unit === "kg"){
+    if(q === 0) return "0 kg";
+    if(q < 1) return Math.round(q*1000) + " g";
+    return String(q).replace(".", ",") + " kg";
+  }
+  if(q === 0) return "0 " + (PLURALS[p.unit] || p.unit);
+  if(q === 1) return "1 " + p.unit;
+  return q + " " + (PLURALS[p.unit] || p.unit);
+}
+function stepLabel(p){ return p.unit === "kg" ? "+ 500 g a tocco" : "+ 1 " + p.unit + " a tocco"; }
+function cartLines(cart){
+  return PRODUCTS.filter(function(p){ return cart[p.id] > 0; })
+    .map(function(p){ return {p:p, q:cart[p.id], sub:p.price * cart[p.id]}; });
+}
+function cartTotal(cart){
+  return cartLines(cart).reduce(function(s,l){ return s + l.sub; }, 0);
+}
+function buildMessage(cart, opts){
+  var ls = cartLines(cart);
+  if(!ls.length) return "";
+  var who = opts.name ? opts.name : "(scrivi il nome)";
+  var m = "Ciao " + SHOP_NAME + ", sono " + who + ".\nVorrei ordinare:\n";
+  m += ls.map(function(l){
+    return "• " + formatQty(l.p, l.q) + " di " + l.p.name + " — " + eur(l.sub);
+  }).join("\n");
+  m += "\nTotale indicativo: " + eur(cartTotal(cart));
+  m += "\n" + opts.mode + " — " + opts.time;
+  if(opts.phone) m += "\nTelefono: " + opts.phone;
+  if(opts.email) m += "\nEmail: " + opts.email;
+  if(opts.pay) m += "\nPagamento: " + opts.pay;
+  if(opts.mode === "Consegna a domicilio" && opts.addr) m += "\nIndirizzo: " + opts.addr;
+  if(opts.notes) m += "\nNote: " + opts.notes;
+  m += "\nGrazie!";
+  return m;
+}
+
+if(typeof document !== "undefined"){
+  var cart = {};
+  var activeCat = "Tutti";
+  var mode = "Ritiro in negozio";
+  var pay = "Pago in negozio / alla consegna";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function productById(id){
+    return PRODUCTS.filter(function(x){ return x.id === id; })[0];
+  }
+  function renderCats(){
+    var cats = ["Tutti"];
+    PRODUCTS.forEach(function(p){ if(cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+    $("cats").innerHTML = cats.map(function(c){
+      return '<button type="button" data-cat="' + c + '" class="' + (c === activeCat ? "on" : "") + '">' + c + "</button>";
+    }).join("");
+  }
+  function cardHtml(p){
+    var q = cart[p.id] || 0;
+    return '<div class="card' + (q > 0 ? " in" : "") + '" data-card="' + p.id + '">'
+      + '<div class="emoji">' + p.emoji + "</div>"
+      + '<div class="name">' + p.name + "</div>"
+      + '<div class="price">' + eur(p.price) + " <span>" + p.unitLabel + "</span></div>"
+      + '<div class="sub">' + (q > 0 ? "Nel carrello: <b>" + eur(p.price * q) + "</b>" : stepLabel(p)) + "</div>"
+      + '<div class="qty">'
+      +   '<button type="button" data-dec="' + p.id + '" aria-label="Togli ' + p.name + '"' + (q === 0 ? " disabled" : "") + ">−</button>"
+      +   '<div class="val"><b>' + formatQty(p, q) + "</b><small>" + (q > 0 ? "scelti" : "tocca +") + "</small></div>"
+      +   '<button type="button" class="plus" data-inc="' + p.id + '" aria-label="Aggiungi ' + p.name + '">+</button>'
+      + "</div></div>";
+  }
+  function renderGrid(){
+    var list = PRODUCTS.filter(function(p){ return activeCat === "Tutti" || p.cat === activeCat; });
+    $("grid").innerHTML = list.map(cardHtml).join("");
+  }
+  function refreshCard(id){
+    var card = $("grid").querySelector('[data-card="' + id + '"]');
+    if(!card) return;
+    var wrap = document.createElement("div");
+    wrap.innerHTML = cardHtml(productById(id));
+    card.replaceWith(wrap.firstChild);
+  }
+  function change(id, dir){
+    var p = productById(id);
+    var q = Math.round(((cart[id] || 0) + dir * p.step) * 100) / 100;
+    if(q <= 0) delete cart[id]; else cart[id] = q;
+    refreshCard(id);
+    renderOrder();
+  }
+  function opts(){
+    return {
+      name: $("name").value.trim(),
+      mode: mode,
+      time: $("time").value,
+      addr: $("addr").value.trim(),
+      phone: $("phone").value.trim(),
+      email: $("email").value.trim(),
+      pay: pay,
+      notes: $("notes").value.trim()
+    };
+  }
+  function setHint(inputId, hintId, on){
+    $(inputId).classList.toggle("err", on);
+    $(hintId).classList.toggle("on", on);
+  }
+  function renderOrder(){
+    var ls = cartLines(cart);
+    var total = cartTotal(cart);
+    $("summary").innerHTML = ls.length
+      ? ls.map(function(l){
+          return '<div class="row"><span>' + formatQty(l.p, l.q) + " di " + l.p.name + "</span><span>" + eur(l.sub) + "</span></div>";
+        }).join("")
+        + '<div class="row total"><span>Totale indicativo</span><span>' + eur(total) + "</span></div>"
+      : '<span class="empty">Nessun prodotto scelto: tocca + su un prodotto qui sopra.</span>';
+    $("barTotal").textContent = eur(total);
+    $("barCount").textContent = ls.length
+      ? ls.length + (ls.length === 1 ? " prodotto" : " prodotti")
+      : "Nessun prodotto";
+    var m = buildMessage(cart, opts());
+    $("preview").textContent = m || "Scegli almeno un prodotto per vedere il messaggio che riceve il negozio.";
+    $("send").classList.toggle("off", !ls.length);
+  }
+  $("cats").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-cat]");
+    if(!b) return;
+    activeCat = b.getAttribute("data-cat");
+    renderCats();
+    renderGrid();
+    $("grid").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("grid").addEventListener("click", function(ev){
+    var inc = ev.target.closest("[data-inc]");
+    var dec = ev.target.closest("[data-dec]");
+    if(inc) change(+inc.getAttribute("data-inc"), 1);
+    else if(dec && !dec.disabled) change(+dec.getAttribute("data-dec"), -1);
+  });
+  function missingFields(){
+    var list = [];
+    if(!$("name").value.trim()) list.push({el:$("name"), hint:"nameHint", label:"nome"});
+    if($("phone").value.replace(/[^0-9]/g,"").length < 9) list.push({el:$("phone"), hint:"phoneHint", label:"telefono"});
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) list.push({el:$("email"), hint:"emailHint", label:"email"});
+    if(mode === "Consegna a domicilio" && !$("addr").value.trim()) list.push({el:$("addr"), hint:"addrHint", label:"indirizzo di consegna"});
+    return list;
+  }
+  $("send").addEventListener("click", function(){
+    if(!cartLines(cart).length){
+      window.alert("Scegli almeno un prodotto prima di inviare l'ordine.");
+      $("grid").scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    setHint("name", "nameHint", false);
+    setHint("phone", "phoneHint", false);
+    setHint("email", "emailHint", false);
+    setHint("addr", "addrHint", false);
+    var missing = missingFields();
+    if(missing.length){
+      missing.forEach(function(item){ setHint(item.el.id, item.hint, true); });
+      window.alert("Per inviare l'ordine compila questi campi: " + missing.map(function(item){ return item.label; }).join(", ") + ".");
+      missing[0].el.scrollIntoView({behavior:"smooth", block:"center"});
+      setTimeout(function(){ missing[0].el.focus(); }, 450);
+      return;
+    }
+    var message = buildMessage(cart, opts());
+    window.location.href = "https://wa.me/" + SHOP_WHATSAPP + "?text=" + encodeURIComponent(message);
+  });
+  Array.prototype.forEach.call($("mode").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call($("mode").querySelectorAll("button"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      mode = b.getAttribute("data-mode");
+      var delivery = mode === "Consegna a domicilio";
+      $("addrBox").classList.toggle("hidden", !delivery);
+      $("modeHint").textContent = delivery
+        ? "La consegna, se il negozio la fa, resta a carico del negozio. Qui indichi solo dove portare l'ordine."
+        : "Ritiri tu in negozio. Le consegne, se le fate, restano del negozio.";
+      renderOrder();
+    });
+  });
+  Array.prototype.forEach.call($("pay").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call($("pay").querySelectorAll("button"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      pay = b.getAttribute("data-pay");
+      renderOrder();
+    });
+  });
+  ["name","phone","email","time","addr","notes"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).classList.remove("err");
+      if(id === "name") $("nameHint").classList.remove("on");
+      if(id === "phone") $("phoneHint").classList.remove("on");
+      if(id === "email") $("emailHint").classList.remove("on");
+      if(id === "addr") $("addrHint").classList.remove("on");
+      renderOrder();
+    });
+    $(id).addEventListener("change", renderOrder);
+  });
+  renderCats(); renderGrid(); renderOrder();
+}
+if(typeof module !== "undefined" && module.exports){
+  module.exports = {PRODUCTS:PRODUCTS, formatQty:formatQty, cartLines:cartLines, cartTotal:cartTotal, buildMessage:buildMessage, eur:eur};
+}
+</script>
+</body>
+</html>
