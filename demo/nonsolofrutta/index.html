@@ -126,6 +126,19 @@
     <label for="name">Il tuo nome *</label>
     <input id="name" placeholder="Es. Marco Rossi" autocomplete="name">
     <p class="field-hint" id="nameHint">Scrivi il nome per inviare l'ordine.</p>
+    <label for="phone">Telefono (WhatsApp) *</label>
+    <input id="phone" type="tel" inputmode="tel" placeholder="Es. 333 1234567" autocomplete="tel">
+    <p class="field-hint" id="phoneHint">Scrivi un numero di telefono valido.</p>
+    <label for="email">Email *</label>
+    <input id="email" type="email" inputmode="email" placeholder="Es. marco@email.it" autocomplete="email">
+    <p class="field-hint" id="emailHint">Scrivi un'email valida.</p>
+    <p class="hint" style="margin:10px 0 0">Nome, telefono ed email servono al negozio per riconoscerti e contattarti se c'è un problema con l'ordine o se non riesci a passare a ritirarlo.</p>
+    <label>Come vuoi pagare?</label>
+    <div class="seg" id="pay">
+      <button type="button" data-pay="Pago in negozio / alla consegna" class="on">In negozio / alla consegna</button>
+      <button type="button" data-pay="Vorrei pagare con carta (circuiti tradizionali)">Con carta</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Se scegli la carta, il negozio ti conferma l'ordine su WhatsApp: paghi con carta dei circuiti tradizionali tramite link di pagamento, oppure con POS al ritiro o alla consegna. In questa demo non si inseriscono dati della carta nella pagina.</p>
     <label for="time">Quando</label>
     <select id="time">
       <option>Il prima possibile</option>
@@ -152,14 +165,15 @@
     <div class="preview" id="preview"></div>
   </div>
 
-  <h2>QR da banco</h2>
+  <h2>QR da inviare ai clienti</h2>
   <div class="panel qr">
     <img id="qrImg" src="qr.png" alt="QR per aprire la pagina ordini Nonsolofrutta" width="180" height="180">
-    <p>Il cliente inquadra questo QR sul banco o in vetrina e si apre la pagina ordini.</p>
+    <p><b>Il negoziante invia questo QR (o il link) ai suoi clienti</b> su WhatsApp, sui social o su un volantino, e lo può mettere anche in vetrina: è <b>uno unico per tutti i clienti</b>.</p>
+    <p>Il cliente lo inquadra da casa, si apre questa pagina, sceglie i prodotti e manda l'ordine su WhatsApp prima di venire a ritirarlo o farselo consegnare. Se è già in negozio o ha già il link, il QR non gli serve. Non è un QR di pagamento.</p>
     <p><code>https://rmlabs.dev/<wbr>demo/nonsolofrutta/</code></p>
   </div>
 
-  <p class="note">Demo preparata da RM Labs. Nessun pagamento online:<br>paghi in negozio o alla consegna, come sempre.<br>Prodotti, prezzi e orari sono di esempio e si personalizzano sul negozio.<br>Le consegne restano del negozio: questa pagina serve solo a scrivere l'ordine.</p>
+  <p class="note">Demo preparata da RM Labs. Paghi in negozio, alla consegna<br>oppure con carta come ti conferma il negozio su WhatsApp.<br>Prodotti, prezzi e orari sono di esempio e si personalizzano sul negozio.<br>Le consegne restano del negozio: questa pagina serve solo a scrivere l'ordine.</p>
 </div>
 
 <div class="bar">
@@ -223,6 +237,9 @@ function buildMessage(cart, opts){
   }).join("\n");
   m += "\nTotale indicativo: " + eur(cartTotal(cart));
   m += "\n" + opts.mode + " — " + opts.time;
+  if(opts.phone) m += "\nTelefono: " + opts.phone;
+  if(opts.email) m += "\nEmail: " + opts.email;
+  if(opts.pay) m += "\nPagamento: " + opts.pay;
   if(opts.mode === "Consegna a domicilio" && opts.addr) m += "\nIndirizzo: " + opts.addr;
   if(opts.notes) m += "\nNote: " + opts.notes;
   m += "\nGrazie!";
@@ -233,6 +250,7 @@ if(typeof document !== "undefined"){
   var cart = {};
   var activeCat = "Tutti";
   var mode = "Ritiro in negozio";
+  var pay = "Pago in negozio / alla consegna";
   var $ = function(id){ return document.getElementById(id); };
 
   function productById(id){
@@ -282,6 +300,9 @@ if(typeof document !== "undefined"){
       mode: mode,
       time: $("time").value,
       addr: $("addr").value.trim(),
+      phone: $("phone").value.trim(),
+      email: $("email").value.trim(),
+      pay: pay,
       notes: $("notes").value.trim()
     };
   }
@@ -329,15 +350,21 @@ if(typeof document !== "undefined"){
       $("grid").scrollIntoView({behavior:"smooth", block:"start"});
       return;
     }
-    var name = $("name"), addr = $("addr");
+    var name = $("name"), addr = $("addr"), phone = $("phone"), email = $("email");
     var missing = null;
     setHint("name", "nameHint", false);
+    setHint("phone", "phoneHint", false);
+    setHint("email", "emailHint", false);
     setHint("addr", "addrHint", false);
     if(!name.value.trim()) missing = name;
+    else if(phone.value.replace(/[^0-9]/g,"").length < 9) missing = phone;
+    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) missing = email;
     else if(mode === "Consegna a domicilio" && !addr.value.trim()) missing = addr;
     if(missing){
       ev.preventDefault();
       if(missing === name) setHint("name", "nameHint", true);
+      else if(missing === phone) setHint("phone", "phoneHint", true);
+      else if(missing === email) setHint("email", "emailHint", true);
       else setHint("addr", "addrHint", true);
       missing.scrollIntoView({behavior:"smooth", block:"center"});
       setTimeout(function(){ missing.focus(); }, 450);
@@ -356,10 +383,20 @@ if(typeof document !== "undefined"){
       renderOrder();
     });
   });
-  ["name","time","addr","notes"].forEach(function(id){
+  Array.prototype.forEach.call($("pay").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call($("pay").querySelectorAll("button"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      pay = b.getAttribute("data-pay");
+      renderOrder();
+    });
+  });
+  ["name","phone","email","time","addr","notes"].forEach(function(id){
     $(id).addEventListener("input", function(){
       $(id).classList.remove("err");
       if(id === "name") $("nameHint").classList.remove("on");
+      if(id === "phone") $("phoneHint").classList.remove("on");
+      if(id === "email") $("emailHint").classList.remove("on");
       if(id === "addr") $("addrHint").classList.remove("on");
       renderOrder();
     });
