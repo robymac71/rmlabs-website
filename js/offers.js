@@ -50,7 +50,7 @@
     });
   };
 
-  fetch("/assets/offers/offers.json?v=20261203")
+  fetch("/assets/offers/offers.json?v=20261231")
     .then((r) => r.json())
     .then((data) => {
       const active = (data.offers || []).filter(isActive);
